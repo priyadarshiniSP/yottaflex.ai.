@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YottaFlex.ai — Enterprise AI Platforms, Engineering &amp; Company Intelligence</title>
+<meta name="description" content="YottaFlex.ai corporate website and interactive intelligence platform. Human-led, AI-accelerated software engineering, leadership, YottaBuilder.ai, SafeChief, services, insights, and contact.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://yottaflex.ai/wp-content/uploads/2026/06/Icon-Blue-YottaFlex-150x150.png">
+<link rel="apple-touch-icon" sizes="192x192" href="https://yottaflex.ai/wp-content/uploads/2026/06/Icon-Blue-YottaFlex.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Yantramanav:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#06071A;
+  --bg-2:#0B0D29;
+  --surface:#121436;
+  --surface-glass:rgba(16,18,48,.78);
+  --surface-chip:rgba(20,24,62,.92);
+  --ink:#F8FAFC;
+  --ink-soft:#D8DEEE;
+  --mute:#B4BDD6;
+  --line:rgba(255,255,255,.12);
+  --line-strong:rgba(2,224,184,.42);
+  --teal:#02E0B8;
+  --cyan:#00D9F5;
+  --blue:#2589FF;
+  --purple:#8B5CF6;
+  --soft:rgba(2,224,184,.11);
+  --soft-purple:rgba(139,92,246,.14);
+  --soft-blue:rgba(37,137,255,.14);
+  --good:#10B981;
+  --bad:#F87171;
+  --shadow:0 20px 50px rgba(3,5,20,.55);
+  --nav-h:72px;
+  --radius:18px;
+}
+:root[data-theme="light"]{
+  --bg:#F4F6FC;
+  --bg-2:#EAEFF9;
+  --surface:#FFFFFF;
+  --surface-glass:rgba(255,255,255,.92);
+  --surface-chip:#FFFFFF;
+  --ink:#0A0F2C;
+  --ink-soft:#1E293B;
+  --mute:#475569;
+  --line:rgba(15,23,42,.12);
+  --line-strong:rgba(37,99,235,.35);
+  --teal:#009E82;
+  --cyan:#0284C7;
+  --blue:#1D4ED8;
+  --purple:#6D28D9;
+  --soft:rgba(0,158,130,.10);
+  --soft-purple:rgba(109,40,217,.10);
+  --soft-blue:rgba(29,78,216,.10);
+  --good:#059669;
+  --bad:#DC2626;
+  --shadow:0 16px 38px rgba(15,23,60,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 18px);max-width:100%;overflow-x:hidden}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.6;max-width:100%;overflow-x:hidden;
+  transition:background .3s ease,color .3s ease;
+}
+h1,h2,h3,h4,.display{font-family:"Yantramanav","Heebo",sans-serif;letter-spacing:-.015em;line-height:1.15;margin:0}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* Ambient Background Glows */
+.bg-mesh{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(800px 520px at 8% 12%,rgba(139,92,246,.16),transparent 62%),
+    radial-gradient(760px 500px at 90% 18%,rgba(37,137,255,.15),transparent 60%),
+    radial-gradient(700px 500px at 50% 88%,rgba(2,224,184,.10),transparent 65%);
+}
+:root[data-theme="light"] .bg-mesh{
+  background:
+    radial-gradient(700px 460px at 10% 10%,rgba(109,40,217,.08),transparent 60%),
+    radial-gradient(650px 440px at 90% 20%,rgba(29,78,216,.08),transparent 60%);
+}
+
+/* Preloader */
+#splash{
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;color:#fff;
+  background:radial-gradient(circle at 50% 38%,#24155A,#06071A 74%);
+  transition:opacity .5s ease,visibility .5s ease;cursor:pointer;padding:24px;
+}
+#splash.off{opacity:0;visibility:hidden;pointer-events:none}
+.sp-rings i{position:absolute;left:50%;top:50%;width:136px;height:136px;margin:-68px 0 0 -68px;border-radius:50%;border:1.5px solid rgba(2,224,184,.45);animation:spRing 2.5s ease-out infinite}
+.sp-rings i:nth-child(2){animation-delay:.8s;border-color:rgba(139,92,246,.5)}
+@keyframes spRing{from{transform:scale(.45);opacity:.9}to{transform:scale(6.2);opacity:0}}
+.sp-core{position:relative;z-index:1;max-width:460px}
+.sp-logo-box{
+  width:82px;height:82px;margin:0 auto 16px;border-radius:22px;padding:12px;
+  background:rgba(18,20,54,.92);border:1px solid rgba(2,224,184,.45);
+  box-shadow:0 0 44px rgba(139,92,246,.42);display:grid;place-items:center;
+}
+.sp-logo-box img{width:100%;height:100%;object-fit:contain}
+.sp-t{font-size:2.3rem;font-weight:900;margin-bottom:4px;background:linear-gradient(90deg,#fff,#02E0B8,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sp-bar{width:220px;height:4px;border-radius:999px;background:rgba(255,255,255,.15);margin:16px auto;overflow:hidden}
+.sp-bar b{display:block;height:100%;background:linear-gradient(90deg,#02E0B8,#2589FF,#8B5CF6);animation:spFill 1.8s ease-out forwards}
+@keyframes spFill{from{width:0}to{width:100%}}
+.sp-go{
+  background:linear-gradient(90deg,#02E0B8,#2589FF);color:#06071A;border:0;
+  padding:10px 22px;border-radius:999px;font-weight:700;cursor:pointer;font-size:.9rem;
+}
+
+/* Sticky Navbar — Fixed for Desktop & Mobile */
+.topbar{
+  position:sticky;top:0;z-index:100;height:var(--nav-h);width:100%;
+  background:rgba(6,7,26,.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);transition:background .3s ease,box-shadow .3s ease;
+}
+:root[data-theme="light"] .topbar{background:rgba(255,255,255,.92)}
+.topbar.scrolled{box-shadow:0 12px 32px rgba(0,0,0,.28)}
+.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0;min-width:0}
+.brand:hover{text-decoration:none}
+.brand-img{height:32px;width:auto;object-fit:contain;filter:brightness(1.25) contrast(1.1)}
+.brand-icon{display:none;width:32px;height:32px;border-radius:8px;object-fit:contain}
+:root[data-theme="light"] .brand-img{display:none}
+:root[data-theme="light"] .brand-icon{display:block}
+.brand-txt{display:flex;flex-direction:column;line-height:1.05}
+.brand-txt strong{font-family:"Yantramanav",sans-serif;font-size:1.15rem;font-weight:900}
+.brand-txt small{font-size:.64rem;color:var(--teal);text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+
+.nav-links{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  flex:1 1 auto;min-width:0;
+}
+.nav-links a{
+  color:var(--mute);font-size:.86rem;font-weight:600;padding:8px 11px;border-radius:10px;
+  white-space:nowrap;transition:.2s;text-decoration:none;
+}
+.nav-links a:hover{color:var(--ink);background:var(--soft)}
+.nav-links a.on{color:var(--teal);background:var(--soft);font-weight:700}
+.nav-mobile-cta{display:none}
+
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.icon-btn{
+  border:1px solid var(--line);background:var(--surface-chip);color:var(--ink);
+  height:38px;padding:0 13px;border-radius:999px;cursor:pointer;font-size:.82rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;transition:.2s;white-space:nowrap;
+}
+.icon-btn:hover{border-color:var(--teal);color:var(--teal)}
+.cta-mini{
+  background:linear-gradient(90deg,#02E0B8,#2589FF);color:#06071A;border:0;
+  height:38px;padding:0 16px;border-radius:999px;font-weight:700;font-size:.82rem;
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;transition:.2s;white-space:nowrap;
+}
+.cta-mini:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(2,224,184,.35);text-decoration:none}
+.hamburger{
+  display:none;background:var(--surface-chip);border:1px solid var(--line);color:var(--ink);
+  border-radius:10px;width:40px;height:38px;cursor:pointer;font-size:1.15rem;align-items:center;justify-content:center;
+}
+
+@media (max-width:980px){
+  .nav-links{
+    position:fixed;left:14px;right:14px;top:calc(var(--nav-h) + 8px);
+    flex-direction:column;align-items:stretch;padding:12px;border-radius:16px;
+    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+    display:none;z-index:110;gap:4px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 14px}
+  .hamburger{display:inline-flex}
+}
+@media (max-width:600px){
+  .wrap{padding:0 14px}
+  .cta-mini{display:none}
+  .nav-mobile-cta{display:block;margin-top:4px;text-align:center;background:linear-gradient(90deg,#02E0B8,#2589FF);color:#06071A!important;font-weight:700}
+  .brand-txt small{display:none}
+  .brand-txt strong{font-size:1.06rem}
+  .icon-btn{padding:0 10px;font-size:.78rem}
+}
+
+/* Hero Section */
+.hero-sec{
+  position:relative;overflow:hidden;color:#fff;
+  background:
+    radial-gradient(850px 520px at 12% 18%,rgba(139,92,246,.32),transparent 62%),
+    radial-gradient(750px 520px at 85% 22%,rgba(37,137,255,.28),transparent 60%),
+    radial-gradient(620px 420px at 55% 95%,rgba(2,224,184,.18),transparent 65%),
+    linear-gradient(140deg,#06071A 0%,#121342 52%,#091E3A 100%);
+  background-size:160% 160%;
+  animation:heroShift 16s ease infinite;
+  padding:58px 0 46px;border-bottom:1px solid rgba(255,255,255,.10);
+}
+@keyframes heroShift{50%{background-position:100% 50%}}
+.hero-bg-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;mix-blend-mode:screen;pointer-events:none}
+.geo-grid{
+  position:absolute;inset:0;pointer-events:none;opacity:.22;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(circle at 50% 45%,#000 40%,transparent 90%);
+}
+#fx{position:absolute;inset:0;width:100%;height:100%;opacity:.6;pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.18fr .96fr;gap:32px;align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;
+  background:rgba(2,224,184,.12);border:1px solid rgba(2,224,184,.36);color:#02E0B8;
+  font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;
+}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#02E0B8;box-shadow:0 0 12px #02E0B8;animation:blink 2s infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero-title{font-size:clamp(2.2rem,4.7vw,3.9rem);font-weight:900;margin-bottom:14px}
+.grad-txt{background:linear-gradient(90deg,#FFFFFF 8%,#02E0B8 52%,#60A5FA 80%,#C084FC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:1.06rem;color:#D8DEEE;max-width:580px;margin:0 0 24px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn-primary{
+  background:linear-gradient(90deg,#02E0B8,#2589FF);color:#06071A;border:0;
+  padding:12px 22px;border-radius:999px;font-weight:700;font-size:.92rem;
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;transition:.25s;
+  box-shadow:0 10px 28px rgba(2,224,184,.28);min-height:44px;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(2,224,184,.45);text-decoration:none}
+.btn-ghost{
+  background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.28);
+  padding:12px 20px;border-radius:999px;font-weight:600;font-size:.9rem;
+  display:inline-flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none;
+  backdrop-filter:blur(8px);transition:.25s;min-height:44px;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.18);border-color:#02E0B8;transform:translateY(-2px);text-decoration:none}
+
+.hero-stage{
+  position:relative;width:min(410px,86vw);aspect-ratio:1;margin:0 auto;border-radius:28px;
+  background:radial-gradient(circle at 50% 45%,rgba(139,92,246,.22),rgba(10,13,40,.82));
+  border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.48);
+  overflow:hidden;display:grid;place-items:center;padding:16px;
+}
+.hero-globe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34;pointer-events:none}
+.orbit{position:relative;width:min(325px,72vw);aspect-ratio:1;margin:0 auto}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(2,224,184,.45);animation:spin 38s linear infinite}
+.ring.r2{inset:19%;border-color:rgba(139,92,246,.55);animation-duration:24s;animation-direction:reverse}
+.ring i{
+  position:absolute;left:50%;top:50%;margin:-.95em 0 0 -2.6em;width:5.2em;text-align:center;
+  font-style:normal;font-size:.7rem;padding:.32em 0;border-radius:999px;
+  background:rgba(6,7,26,.92);color:#02E0B8;border:1px solid rgba(2,224,184,.45);
+  font-weight:700;box-shadow:0 6px 16px rgba(0,0,0,.35);
+}
+.ring i b{display:block;font-weight:700;animation:spin 38s linear infinite reverse}
+.ring.r2 i b{animation-duration:24s;animation-direction:normal}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{
+  position:absolute;inset:35%;border-radius:50%;
+  background:radial-gradient(circle,#1E1B4B,#06071A);border:2px solid rgba(2,224,184,.72);
+  color:#fff;display:grid;place-items:center;padding:10px;text-align:center;
+  box-shadow:0 0 50px rgba(139,92,246,.45);
+}
+.core img{width:40px;height:40px;object-fit:contain;margin:0 auto 2px}
+.core span{font-size:.64rem;font-weight:700;letter-spacing:.08em;color:#02E0B8;text-transform:uppercase}
+
+.trust-strip{
+  position:relative;z-index:2;margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;
+}
+.trust-kpi{
+  background:rgba(18,20,54,.72);border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  padding:14px 16px;backdrop-filter:blur(10px);transition:.25s;
+}
+.trust-kpi:hover{border-color:#02E0B8;transform:translateY(-3px)}
+.trust-kpi b{
+  display:block;font-family:"Yantramanav",sans-serif;font-size:1.85rem;font-weight:900;line-height:1.1;
+  background:linear-gradient(90deg,#02E0B8,#60A5FA);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.trust-kpi span{display:block;font-size:.8rem;color:#C4CBE0;margin-top:3px}
+
+/* Sections & Cards */
+.sec{padding:64px 0;position:relative}
+.sec-alt{
+  background:linear-gradient(180deg,var(--bg-2),rgba(18,20,54,.35));
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+:root[data-theme="light"] .sec-alt{background:var(--bg-2)}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:26px}
+.sec-kicker{
+  display:inline-block;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--teal);margin-bottom:6px;
+}
+.sec-title{font-size:clamp(1.65rem,3vw,2.45rem);font-weight:700}
+.sec-desc{color:var(--mute);max-width:660px;margin:8px 0 0;font-size:.96rem}
+
+.grid{display:grid;gap:16px}
+.g-2{grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr))}
+.g-3{grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr))}
+.g-kpi{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+
+.card{
+  background:var(--surface-glass);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;backdrop-filter:blur(14px);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.card.h:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--shadow)}
+.kpi-card b{
+  display:block;font-family:"Yantramanav",sans-serif;font-size:2rem;font-weight:900;
+  background:linear-gradient(90deg,var(--teal),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.kpi-card span{font-size:.84rem;color:var(--mute)}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;font-size:.73rem;font-weight:700;
+  padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--teal);
+  border:1px solid var(--line-strong);margin-bottom:10px;letter-spacing:.03em;
+}
+.tag.blue{background:var(--soft-blue);color:var(--blue);border-color:rgba(37,137,255,.35)}
+.tag.purple{background:var(--soft-purple);color:var(--purple);border-color:rgba(139,92,246,.35)}
+.tag.closed{background:rgba(248,113,113,.14);color:var(--bad);border-color:rgba(248,113,113,.35)}
+.mute{color:var(--mute);font-size:.9rem}
+.lnk{display:inline-flex;align-items:center;gap:5px;font-size:.86rem;font-weight:600;color:var(--teal);margin-top:10px}
+.note{
+  border-left:4px solid var(--purple);background:var(--soft-purple);padding:12px 16px;border-radius:12px;
+  font-size:.9rem;color:var(--ink-soft);margin:14px 0;
+}
+
+/* Chips & Controls — High Contrast Guaranteed */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 18px}
+.search-box{
+  flex:1 1 260px;min-width:0;width:100%;padding:11px 16px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.94rem;
+  outline:none;transition:.2s;min-height:44px;
+}
+.search-box:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{
+  border:1px solid var(--line);background:var(--surface-chip);color:var(--ink-soft);
+  padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.84rem;font-weight:600;
+  transition:.2s;min-height:38px;
+}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip.on{
+  background:linear-gradient(90deg,#02E0B8,#2589FF);color:#06071A;border-color:transparent;
+  box-shadow:0 6px 18px rgba(2,224,184,.25);
+}
+
+/* About Banner & Pillars */
+.about-banner{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;margin-bottom:22px;
+}
+@media (max-width:860px){.about-banner{grid-template-columns:1fr}}
+.about-visual{border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:16/10;background:#0C1030}
+.about-visual img{width:100%;height:100%;object-fit:cover}
+.pillar-icon{width:46px;height:46px;object-fit:contain;margin-bottom:12px;border-radius:10px;background:rgba(2,224,184,.12);padding:6px}
+.cert-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;margin-top:22px;padding:16px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.cert-strip img{height:56px;width:auto;object-fit:contain;transition:.25s}
+.cert-strip img:hover{transform:scale(1.08)}
+
+/* Leadership Cards with Real Portraits */
+.lead-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:18px}
+.leader-card{
+  display:flex;flex-direction:column;gap:14px;cursor:pointer;position:relative;overflow:hidden;
+}
+.leader-top{display:flex;align-items:center;gap:16px}
+.leader-avatar{
+  width:84px;height:84px;border-radius:50%;flex-shrink:0;overflow:hidden;position:relative;
+  background:linear-gradient(135deg,#02E0B8,#8B5CF6);display:grid;place-items:center;
+  font-size:1.5rem;font-weight:900;color:#06071A;
+  box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--teal);
+}
+.leader-avatar img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.leader-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.li-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;
+  background:rgba(10,102,194,.16);border:1px solid rgba(10,102,194,.42);color:#60A5FA;
+  font-size:.8rem;font-weight:700;text-decoration:none;transition:.2s;
+}
+:root[data-theme="light"] .li-pill{color:#0A66C2;background:rgba(10,102,194,.08)}
+.li-pill:hover{background:#0A66C2;color:#fff;text-decoration:none}
+
+/* Media Cards */
+.media-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.media-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#0E153A,#09283B)}
+.media-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.media-card:hover .media-thumb img{transform:scale(1.06)}
+.media-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.media-body .lnk{margin-top:auto;padding-top:10px}
+.expand-btn{
+  margin-top:10px;background:none;border:1px solid var(--line);color:var(--ink-soft);
+  padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:600;cursor:pointer;
+  align-self:flex-start;transition:.2s;min-height:36px;
+}
+.expand-btn:hover{border-color:var(--teal);color:var(--teal)}
+.expand-body{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:.86rem;color:var(--mute)}
+.expand-body.open{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Products & Architecture */
+.prod-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
+@media (max-width:860px){.prod-grid{grid-template-columns:1fr}}
+.prod-visual{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0B1028}
+.prod-visual img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.cmp-row{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.9rem;align-items:start}
+.cmp-row:last-child{border-bottom:0}
+.yes{color:var(--good)}.no{color:var(--bad)}
+@media (max-width:600px){.cmp-row{grid-template-columns:1fr}}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.step{border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:var(--surface);text-align:left;color:var(--ink);transition:.2s}
+.step:hover{border-color:var(--teal)}
+.step.on{border-color:var(--teal);background:var(--soft);transform:translateY(-2px)}
+.step small{color:var(--teal);font-weight:700;letter-spacing:.06em}
+
+/* Gallery & Modals */
+.gallery-card{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer;aspect-ratio:4/3;background:#0C0F29}
+.gallery-card img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.gallery-card:hover img{transform:scale(1.07)}
+.gallery-cap{position:absolute;inset:auto 0 0;padding:28px 14px 12px;color:#fff;background:linear-gradient(to top,rgba(6,7,26,.92),transparent)}
+.gallery-cap small{display:block;color:#02E0B8;font-weight:700;font-size:.72rem;text-transform:uppercase}
+.gallery-cap strong{font-size:.92rem;font-weight:700}
+
+.modal-backdrop{
+  position:fixed;inset:0;z-index:160;background:rgba(4,5,18,.88);backdrop-filter:blur(10px);
+  display:none;place-items:center;padding:20px;
+}
+.modal-backdrop.open{display:grid}
+.modal-box{
+  max-width:760px;width:100%;background:var(--surface);border:1px solid var(--line);
+  border-radius:22px;overflow:hidden;position:relative;box-shadow:var(--shadow);
+}
+.modal-close{
+  position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;z-index:2;
+  border:1px solid var(--line);background:rgba(6,7,26,.85);color:#fff;font-size:1.2rem;cursor:pointer;
+}
+
+/* Charts */
+.chartbox{position:relative;height:260px;width:100%}
+
+/* LinkedIn Official Banner */
+.li-shell{
+  display:grid;grid-template-columns:1.15fr .95fr;gap:22px;align-items:stretch;
+  background:linear-gradient(135deg,rgba(10,102,194,.16),rgba(139,92,246,.10),var(--surface-glass));
+  border:1px solid rgba(37,137,255,.35);border-radius:22px;padding:24px;
+}
+@media (max-width:860px){.li-shell{grid-template-columns:1fr}}
+.li-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.li-badge{width:52px;height:52px;border-radius:14px;background:#0A66C2;color:#fff;display:grid;place-items:center;flex-shrink:0}
+.li-company-logo{width:52px;height:52px;border-radius:14px;object-fit:contain;background:#fff;padding:4px;border:1px solid var(--line)}
+.li-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:16px 0}
+.li-stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.li-stat b{display:block;font-size:1.3rem;color:var(--ink)}
+.li-stat span{font-size:.78rem;color:var(--mute)}
+
+/* Contact Form */
+.contact-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:22px;align-items:start}
+@media (max-width:880px){.contact-grid{grid-template-columns:1fr}}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.form-row{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:.84rem;font-weight:600;color:var(--ink-soft)}
+.field input,.field select,.field textarea{
+  width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-family:inherit;font-size:.94rem;outline:none;transition:.2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px var(--soft)}
+.field.invalid input,.field.invalid textarea{border-color:var(--bad)}
+.err-msg{font-size:.78rem;color:var(--bad);min-height:1em}
+.form-status{padding:12px 16px;border-radius:12px;font-size:.9rem;margin-top:12px;display:none}
+.form-status.ok{display:block;background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.4);color:var(--good)}
+.form-status.err{display:block;background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.4);color:var(--bad)}
+
+/* Footer */
+footer{
+  position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(180deg,#090B24 0%,#050514 100%);
+  border-top:1px solid rgba(255,255,255,.12);padding:54px 0 28px;
+}
+.footer-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;pointer-events:none}
+.footer-cta{
+  position:relative;z-index:2;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;
+  background:linear-gradient(125deg,rgba(2,224,184,.14),rgba(139,92,246,.18));
+  border:1px solid rgba(2,224,184,.30);border-radius:22px;padding:28px;margin-bottom:38px;
+}
+.footer-cta img{max-height:180px;margin:0 auto;object-fit:contain}
+@media (max-width:780px){.footer-cta{grid-template-columns:1fr}}
+.footer-cols{position:relative;z-index:2;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:24px}
+@media (max-width:860px){.footer-cols{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.footer-cols{grid-template-columns:1fr}}
+.footer-cols h4{font-size:1rem;color:#02E0B8;margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em}
+.footer-cols ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.footer-cols a{color:#D8DEEE;font-size:.88rem}
+.footer-cols a:hover{color:#02E0B8}
+.social-row{display:flex;gap:10px;margin-top:14px}
+.social-pill{
+  width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);color:#fff;display:grid;place-items:center;transition:.2s;
+}
+.social-pill:hover{border-color:#02E0B8;background:rgba(2,224,184,.16);color:#02E0B8;transform:translateY(-2px);text-decoration:none}
+.footer-bottom{
+  position:relative;z-index:2;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.82rem;color:#9EA3C0;
+}
+
+.rv{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.rv.v{opacity:1;transform:none}
+#toTop{
+  position:fixed;right:18px;bottom:18px;z-index:80;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line-strong);background:var(--surface);color:var(--teal);
+  font-size:1.1rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transition:.25s;
+}
+#toTop.show{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#splash{display:none}}
+</style>
+</head>
+<body>
+<div class="bg-mesh" aria-hidden="true"></div>
+
+<!-- Preloader -->
+<div id="splash" aria-label="Welcome screen">
+  <div class="sp-rings"><i></i><i></i></div>
+  <div class="sp-core">
+    <div class="sp-logo-box"><img src="https://yottaflex.ai/wp-content/uploads/2026/06/Icon-Blue-YottaFlex.png" alt="YottaFlex AI"></div>
+    <h2 class="sp-t">YottaFlex.ai</h2>
+    <p style="color:#C4CBE0;margin:0 0 8px">Enterprise AI Platforms &amp; Software Engineering</p>
+    <p style="font-size:.92rem;color:#E2E8F0;margin:0">Human-led. AI-accelerated. Months of development delivered in weeks.</p>
+    <div class="sp-bar"><b></b></div>
+    <button class="sp-go" type="button">Enter Website &rarr;</button>
+  </div>
+</div>
+
+<!-- Sticky Navigation -->
+<header class="topbar" id="topbar">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="YottaFlex.ai Home">
+      <img class="brand-img" src="https://yottaflex.ai/wp-content/uploads/elementor/thumbs/63ff9802-da4b-4575-95e4-e897053b6fd8-e1772615889553-rvlbyvmzomujkk3jm921pc9tj96vxhpjuu0x5uqi2o.png" alt="YottaFlex.ai Official Logo">
+      <img class="brand-icon" src="https://yottaflex.ai/wp-content/uploads/2026/06/Icon-Blue-YottaFlex-150x150.png" alt="YottaFlex.ai Blue Icon">
+      <span class="brand-txt">
+        <strong>YottaFlex.ai</strong>
+        <small>Enterprise AI</small>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+      <a href="#top" class="on">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#leadership">Leadership</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#insights">Insights</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="nav-mobile-cta">Start a Project &rarr;</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme" type="button" aria-label="Switch color theme">&#9788; Theme</button>
+      <a class="cta-mini" href="#contact">Get in Touch &rarr;</a>
+      <button class="hamburger" id="menuBtn" type="button" aria-label="Toggle navigation">&#9776;</button>
+    </div>
+  </div>
+</header>
+
+<!-- 1. Home / Hero Section -->
+<section class="hero-sec" id="top">
+  <img class="hero-bg-photo" src="https://yottaflex.ai/wp-content/uploads/2026/02/blade-servers-background.jpg" alt="Enterprise server infrastructure">
+  <div class="geo-grid" aria-hidden="true"></div>
+  <canvas id="fx"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Virginia-Headquartered &bull; Global Enterprise AI</div>
+        <h1 class="hero-title"><span class="grad-txt">Software Engineering,<br>Finally Reinvented.</span></h1>
+        <p class="hero-sub">Human-led. AI-accelerated. Months of development delivered in weeks. YottaFlex.ai designs, builds, and supports intelligent enterprise platforms powered by YottaBuilder.ai, SafeChief, and 150+ engineering specialists worldwide.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#projects">Explore Flagship Platforms &darr;</a>
+          <a class="btn-ghost" href="#leadership">Meet Leadership</a>
+          <a class="btn-ghost" href="https://yottaflex.ai/" target="_blank" rel="noopener">Official Site &#8599;</a>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <img class="hero-globe" src="https://yottaflex.ai/wp-content/uploads/2026/02/photo-1-2.png" alt="YottaFlex AI Global Network">
+        <div class="orbit" id="orbit">
+          <div class="ring" id="r1"></div>
+          <div class="ring r2" id="r2"></div>
+          <div class="core">
+            <div>
+              <img src="https://yottaflex.ai/wp-content/uploads/2026/06/Icon-Blue-YottaFlex.png" alt="YottaFlex Core">
+              <span>YottaFlex AI</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust-strip" id="kpis"></div>
+  </div>
+</section>
+
+<!-- 2. About Us -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">About YottaFlex.ai</span>
+        <h2 class="sec-title">The Team &amp; Philosophy Behind the Technology</h2>
+        <p class="sec-desc">A decade of Fortune 500 delivery paired with practical, responsible generative AI across North America, India, and Latin America.</p>
+      </div>
+      <a class="lnk" href="https://yottaflex.ai/about-us/" target="_blank" rel="noopener">Official About Page &#8599;</a>
+    </div>
+
+    <div class="about-banner rv">
+      <div class="card h">
+        <span class="tag purple">Company Overview</span>
+        <h3 style="font-size:1.35rem;margin-bottom:10px">Built to Think, Adapt, and Evolve</h3>
+        <p><strong>Headquarters:</strong> Glen Allen, Virginia, USA</p>
+        <p><strong>Vision:</strong> To build and support intelligent platforms that power the future of business.</p>
+        <p><strong>Core Values:</strong> Relentless Innovation, Engineering Excellence, Generative AI Pioneers, Above &amp; Beyond.</p>
+        <p><strong>Enterprise Governance:</strong> SOC 2 Ready, RBAC &amp; SSO, Audit Logs, Human Approval Gates, End-to-End Traceability.</p>
+        <button class="expand-btn" type="button" data-expand="about-more">Engagement Models &amp; Culture &#9662;</button>
+        <div class="expand-body" id="about-more">
+          <p><strong>Approach:</strong> Fearless Culture &amp; AI-First engineering turning months of traditional SDLC into weeks.</p>
+          <p><strong>Engagement Models:</strong> Project Based delivery, Dedicated Teams (&lt; 2 weeks ramp-up), and Staff Augmentation with 24/7 global coverage.</p>
+        </div>
+      </div>
+      <div class="about-visual">
+        <img src="https://yottaflex.ai/wp-content/uploads/2026/03/dee2e438-4817-4219-b8cc-3973d2b5e9c6.avif" alt="YottaFlex AI Technology & Culture Visual" onerror="this.src='https://yottaflex.ai/wp-content/uploads/2026/02/photo-1-2.png'">
+      </div>
+    </div>
+
+    <div class="grid g-3 rv" id="pillars"></div>
+
+    <div class="card h rv" style="margin-top:18px">
+      <span class="tag blue">Delivery Methodology</span>
+      <h3>4-Step Human-Led AI Delivery</h3>
+      <div class="grid g-2" id="process" style="margin-top:12px;gap:12px"></div>
+    </div>
+
+    <div class="cert-strip rv" aria-label="Certified and Compliant Badges">
+      <span class="mute" style="font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.78rem">Certified &amp; Compliant:</span>
+      <img src="https://yottaflex.ai/wp-content/uploads/elementor/thumbs/1-3-rvlbywl620nc3692r9cgw7vt8cctwp5ey9uix002q8.png" alt="Certification Badge 1">
+      <img src="https://yottaflex.ai/wp-content/uploads/elementor/thumbs/2-3-rvlbywl620nc3692r9cgw7vt8cctwp5ey9uix002q8.png" alt="Certification Badge 2">
+      <img src="https://yottaflex.ai/wp-content/uploads/elementor/thumbs/3-3-rvlbywl620nc3692r9cgw7vt8cctwp5ey9uix002q8.png" alt="Certification Badge 3">
+      <img src="https://yottaflex.ai/wp-content/uploads/elementor/thumbs/4-3-rvlbywl620nc3692r9cgw7vt8cctwp5ey9uix002q8.png" alt="Certification Badge 4">
+      <img src="https://yottaflex.ai/wp-content/uploads/elementor/thumbs/5-3-rvlbywl620nc3692r9cgw7vt8cctwp5ey9uix002q8.png" alt="Certification Badge 5">
+    </div>
+  </div>
+</section>
+
+<!-- 3. Leadership Team (Authentic Photos + Verified LinkedIn Profiles) -->
+<section class="sec sec-alt" id="leadership">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Executive Team</span>
+        <h2 class="sec-title">Company Leadership</h2>
+        <p class="sec-desc">Verified leadership profiles, official portraits, and direct LinkedIn links sourced from the company’s official leadership directory.</p>
+      </div>
+      <a class="lnk" href="https://www.yottatechports.com/our-leadership/" target="_blank" rel="noopener">Official Leadership Page &#8599;</a>
+    </div>
+
+    <div class="note">Transparency note: Names, designations, portrait photographs, and LinkedIn profile URLs below are sourced directly from <a href="https://www.yottatechports.com/our-leadership/" target="_blank" rel="noopener">yottatechports.com/our-leadership</a> (YottaFlex.ai’s legacy brand). Individual biographies are not published on that page, so concise verified role scopes are shown without fabricating personal histories. Click any card to inspect details.</div>
+
+    <div class="lead-grid rv" id="leaders"></div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </div>
+</section>
+
+<!-- 4. Services, Solutions & Industries -->
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Solutions, Services &amp; Industries</span>
+        <h2 class="sec-title">Enterprise Engineering Capabilities</h2>
+        <p class="sec-desc">Search and filter all 11 published Solutions and Services, or explore AI transformation across 11 target industries.</p>
+      </div>
+      <a class="lnk" href="https://yottaflex.ai/services/" target="_blank" rel="noopener">Official Services Page &#8599;</a>
+    </div>
+
+    <div class="controls">
+      <input class="search-box" type="search" id="q" placeholder="Search solutions &amp; services (e.g., AI, Cloud, Data, Dynamics, QA)...">
+      <div class="chips" id="offChips" style="margin:0"></div>
+    </div>
+    <div class="grid g-3 rv" id="offGrid"></div>
+
+    <div style="margin-top:42px">
+      <span class="sec-kicker">11 Verticals Served</span>
+      <h3 style="font-size:1.5rem;margin-bottom:6px">Industry Expertise</h3>
+      <p class="mute">Select any industry to view YottaFlex.ai’s published domain focus.</p>
+      <div class="chips" id="indChips"></div>
+      <div class="card h" id="indCard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Projects & Flagship Platforms -->
+<section class="sec sec-alt" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Flagship Products &amp; Case Studies</span>
+        <h2 class="sec-title">Platforms &amp; Featured Projects</h2>
+        <p class="sec-desc">Interactive product walkthroughs for YottaBuilder.ai and SafeChief, plus verified enterprise delivery case studies.</p>
+      </div>
+      <div class="chips" style="margin:0">
+        <button class="chip on" type="button" data-p="yb">YottaBuilder.ai</button>
+        <button class="chip" type="button" data-p="sc">SafeChief</button>
+      </div>
+    </div>
+
+    <div id="prod-yb" class="prod-grid rv">
+      <div class="card">
+        <span class="tag">AI SDLC Platform</span>
+        <h3>YottaBuilder.ai — Raw Requirements to Production Code</h3>
+        <p class="mute">Model-agnostic, human-governed engineering pipeline: <strong>Upload</strong> requirements &rarr; <strong>Build</strong> epics, stories, tests, and code with approval gates &rarr; <strong>Ship</strong> a full buildable GitHub repo to AWS, Azure, or GCP.</p>
+        <div class="chips">
+          <button class="chip" type="button" data-m="without">Without YottaBuilder</button>
+          <button class="chip on" type="button" data-m="with">With YottaBuilder</button>
+        </div>
+        <div id="cmp"></div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px">
+          <a class="lnk" href="https://yottabuilder.ai/" target="_blank" rel="noopener">Visit yottabuilder.ai &#8599;</a>
+          <a class="lnk" href="https://yottaflex.ai/yotta-builder-ai/" target="_blank" rel="noopener">YottaFlex Product Page &#8599;</a>
+        </div>
+      </div>
+      <div class="prod-visual">
+        <img src="https://yottaflex.ai/wp-content/uploads/2026/03/image.jpeg" alt="YottaBuilder.ai Platform Visual">
+        <div style="padding:16px">
+          <h4>Architecture &amp; Governance Highlights</h4>
+          <p class="mute" style="margin:6px 0 0">Supports Claude, GPT-4o, Gemini, Llama, and any LLM with SOC 2 Ready controls, RBAC &amp; SSO, audit logs, and full backlog-to-commit traceability.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="prod-sc" class="prod-grid" style="display:none">
+      <div class="card">
+        <span class="tag blue">Banking Compliance</span>
+        <h3>SafeChief — Effortless Compliance for Financial Institutions</h3>
+        <p class="mute">Digital lifecycle for Safe Deposit Box operations, warehouse chain-of-custody, and state escheatment compliance. Click any step:</p>
+        <div class="chips">
+          <button class="chip on" type="button" data-t="esc">Unclaimed Property</button>
+          <button class="chip" type="button" data-t="sdb">Safe Deposit Boxes</button>
+        </div>
+        <div class="steps" id="steps"></div>
+        <div class="note" id="stepNote"></div>
+        <div class="grid g-kpi" style="margin-top:14px">
+          <div class="card kpi-card"><b>79%</b><span>Digital Lifecycle</span></div>
+          <div class="card kpi-card"><b>0</b><span>Paper Forms Required</span></div>
+          <div class="card kpi-card"><b>&gt; 39%</b><span>Faster Audits</span></div>
+          <div class="card kpi-card"><b>Multi</b><span>Branch Support</span></div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px">
+          <a class="lnk" href="https://safechief.com/" target="_blank" rel="noopener">Visit safechief.com &#8599;</a>
+          <a class="lnk" href="https://yottaflex.ai/safechief-2/" target="_blank" rel="noopener">SafeChief Overview &#8599;</a>
+        </div>
+      </div>
+      <div class="prod-visual">
+        <img src="https://yottaflex.ai/wp-content/uploads/2026/03/revolutionizing-secure-storage-management-with-safechief-1024x576.png" alt="SafeChief Compliance Visual">
+        <div style="padding:16px">
+          <h4>Verified Industry Presence</h4>
+          <p class="mute" style="margin:6px 0 0">Listed as “SafeChief - YottaFlex.ai” exhibitor at the 2026 UPPO Annual Conference (March 15–18, 2026, San Antonio). <a href="https://www.uppo.org/blogpost/925381/515487/Influential-Companies-Lend-Support-to-Annual-Conference" target="_blank" rel="noopener">UPPO Post &#8599;</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Verified Enterprise Case Studies -->
+    <div style="margin-top:42px">
+      <span class="sec-kicker">Proven Outcomes</span>
+      <h3 style="font-size:1.5rem;margin-bottom:14px">Featured Delivery Projects</h3>
+      <div class="grid g-3 rv">
+        <article class="card h media-card">
+          <div class="media-thumb"><img src="https://yottaflex.ai/wp-content/uploads/2026/05/AdobeStock_2010848734-1024x572.jpeg" alt="ETL Cost Optimization" loading="lazy"></div>
+          <div class="media-body">
+            <span class="tag">$300K Cost Savings</span>
+            <h4>10x Faster Data Replication Pipeline</h4>
+            <p class="mute">Engineered daily replication across thousands of enterprise tables while cutting ETL costs by $300K.</p>
+            <a class="lnk" href="https://yottaflex.ai/cutting-etl-costs-by-300k-while-replicating-thousands-of-tables-daily/" target="_blank" rel="noopener">Read Case Study &#8599;</a>
+          </div>
+        </article>
+        <article class="card h media-card">
+          <div class="media-thumb"><img src="https://yottaflex.ai/wp-content/uploads/2026/03/How-We-Helped-a-National-Telecom-Giant-Reduce-QA-Time-by-40-2048x1152-1-1024x576-1.webp" alt="Telecom QA Reduction" loading="lazy"></div>
+          <div class="media-body">
+            <span class="tag blue">40% Faster QA</span>
+            <h4>National Telecom QA Transformation</h4>
+            <p class="mute">Reduced quality assurance cycle time by 40% alongside 99.9% strategic performance testing reliability.</p>
+            <a class="lnk" href="https://yottaflex.ai/how-we-helped-a-national-telecom-giant-reduce-qa-time-by-40/" target="_blank" rel="noopener">Read Case Study &#8599;</a>
+          </div>
+        </article>
+        <article class="card h media-card">
+          <div class="media-thumb"><img src="https://yottaflex.ai/wp-content/uploads/2026/02/QFG-1024x683.png" alt="QuickFixGolf Smart App" loading="lazy"></div>
+          <div class="media-body">
+            <span class="tag purple">Smart Mobile App</span>
+            <h4>QuickFixGolf AI Coaching Platform</h4>
+            <p class="mute">Transformed personalized sports coaching into a scalable mobile experience powered by intelligent feedback.</p>
+            <a class="lnk" href="https://yottaflex.ai/quickfixgolf-how-we-helped-transform-golf-coaching-with-a-smart-app/" target="_blank" rel="noopener">Read Case Study &#8599;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Insights: Analytics, Tech Ecosystem, Gallery, Blog, Careers & LinkedIn -->
+<section class="sec" id="insights">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Intelligence, Culture &amp; Insights</span>
+        <h2 class="sec-title">Analytics, Workplace Gallery, News &amp; Careers</h2>
+        <p class="sec-desc">Verified portfolio metrics, model-agnostic technology stack, authentic company photos, engineering insights, careers, and official LinkedIn presence.</p>
+      </div>
+    </div>
+
+    <div class="note">Data integrity: All metrics below are counted directly from published pages on <code>yottaflex.ai</code>, <code>yottabuilder.ai</code>, and <code>linkedin.com/company/yottaflexai/</code>—never fabricated revenue or client numbers.</div>
+
+    <div class="grid g-kpi rv" id="akpi"></div>
+
+    <div class="grid g-3 rv" style="margin-top:18px">
+      <div class="card">
+        <h3>Published Portfolio Counts</h3>
+        <p class="mute" style="font-size:.82rem">Industries, services, solutions, products &amp; offices</p>
+        <div class="chartbox"><canvas id="chart"></canvas></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3>Offerings Mix</h3>
+          <div class="chips" style="margin:0">
+            <button class="chip on" type="button" data-v="doughnut">Doughnut</button>
+            <button class="chip" type="button" data-v="bar">Bars</button>
+          </div>
+        </div>
+        <div class="chartbox" style="margin-top:8px"><canvas id="c1"></canvas></div>
+      </div>
+      <div class="card">
+        <h3>YottaBuilder Ecosystem</h3>
+        <p class="mute" style="font-size:.82rem">Model, cloud, dev tools &amp; governance breadth</p>
+        <div class="chartbox"><canvas id="c2"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid g-3 rv" id="ins" style="margin-top:16px"></div>
+
+    <!-- Tech Stack & Partner -->
+    <div style="margin-top:38px">
+      <div class="grid g-2" style="margin-bottom:14px">
+        <div class="card h">
+          <span class="tag">Official Partner</span>
+          <h3>YottaFlex.ai + Inforica</h3>
+          <p class="mute">Featured on the official YottaFlex.ai Partnership overview page.</p>
+          <a class="lnk" href="https://yottaflex.ai/partnership/" target="_blank" rel="noopener">Partnership Page &#8599;</a>
+        </div>
+        <div class="card h">
+          <span class="tag blue">Production AI Stack</span>
+          <h3>6-Week POC-to-Production Stack</h3>
+          <p class="mute">OpenAI, Anthropic, AWS Bedrock, LangChain, Pinecone, and Kubernetes—delivering 60% faster AI delivery.</p>
+          <a class="lnk" href="https://yottaflex.ai/solutions/" target="_blank" rel="noopener">Solutions Case Highlight &#8599;</a>
+        </div>
+      </div>
+      <div class="chips" id="ecoChips"></div>
+      <div class="grid g-kpi" id="ecoGrid"></div>
+    </div>
+
+    <!-- Authentic Workplace & Culture Gallery -->
+    <div style="margin-top:46px">
+      <div class="sec-head" style="margin-bottom:12px">
+        <div>
+          <span class="sec-kicker">Authentic Photos from YottaFlex.ai</span>
+          <h3 style="font-size:1.55rem">Offices, Team Celebrations &amp; Social Givebacks</h3>
+        </div>
+        <div class="chips" id="galChips" style="margin:0"></div>
+      </div>
+      <div class="grid g-3 rv" id="galGrid"></div>
+    </div>
+
+    <!-- News & Engineering Blog -->
+    <div style="margin-top:48px">
+      <span class="sec-kicker">Insights &amp; Announcements</span>
+      <h3 style="font-size:1.55rem;margin-bottom:8px">Company News &amp; Engineering Blog</h3>
+      <div class="controls">
+        <input class="search-box" type="search" id="blogQ" placeholder="Search 24 published articles (e.g., Dynamics 365, ETL, QA, SafeChief, CSR)...">
+        <div class="chips" id="blogChips" style="margin:0"></div>
+      </div>
+      <div class="grid g-3 rv" id="blogGrid"></div>
+      <div style="margin-top:14px;text-align:center">
+        <button class="expand-btn" id="toggleAllBlogs" type="button">Show All 24 Published Articles &#9662;</button>
+      </div>
+    </div>
+
+    <!-- Careers -->
+    <div style="margin-top:48px">
+      <div class="sec-head" style="margin-bottom:12px">
+        <div>
+          <span class="sec-kicker">Join the Team</span>
+          <h3 style="font-size:1.55rem">Careers &amp; Open Roles (12 Listed)</h3>
+        </div>
+        <a class="lnk" href="https://yottaflex.ai/careers/" target="_blank" rel="noopener">Official Careers Portal &#8599;</a>
+      </div>
+      <div class="controls">
+        <input class="search-box" type="search" id="jobQ" placeholder="Filter roles by title or location (e.g., Engineer, Data, Hyderabad, USA)...">
+        <div class="chips" id="jobChips" style="margin:0"></div>
+      </div>
+      <div class="grid g-3 rv" id="jobGrid"></div>
+    </div>
+
+    <!-- Official LinkedIn Integration -->
+    <div style="margin-top:48px">
+      <div class="li-shell rv">
+        <div>
+          <div class="li-header">
+            <div class="li-badge" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </div>
+            <img class="li-company-logo" src="https://yottaflex.ai/wp-content/uploads/2026/06/Icon-Blue-YottaFlex.png" alt="YottaFlex AI Emblem">
+            <div>
+              <h3 style="font-size:1.35rem">YottaFlex AI Technologies Inc</h3>
+              <p class="mute" style="margin:2px 0 0">IT Services and IT Consulting &bull; Glen Allen, Virginia</p>
+            </div>
+          </div>
+          <p class="mute">“At YottaFlex.ai, we believe technology should do more than compute. It should think, adapt, and evolve. Our culture is built around innovation, flexibility, and responsible AI.”</p>
+          <div class="li-stats">
+            <div class="li-stat"><b>10,098</b><span>Public Followers</span></div>
+            <div class="li-stat"><b>124</b><span>Employees Listed</span></div>
+            <div class="li-stat"><b>4 Hubs</b><span>US, CA, IN, CO</span></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+            <a class="btn-primary" href="https://www.linkedin.com/company/yottaflexai/" target="_blank" rel="noopener">Follow on LinkedIn &#8599;</a>
+            <a class="btn-ghost" style="color:var(--ink);border-color:var(--line);background:var(--surface)" href="https://www.facebook.com/yottatechports" target="_blank" rel="noopener">Facebook &#8599;</a>
+          </div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <span class="tag blue">Verified Announcements</span>
+            <h3>Official Company Updates</h3>
+            <p class="mute">LinkedIn restricts unauthenticated embedded post feeds behind a member login modal. Rather than fabricating posts, verified updates from <code>yottaflex.ai/blog/</code> are surfaced below:</p>
+            <ul style="padding-left:18px;margin:10px 0;font-size:.88rem;color:var(--ink-soft)">
+              <li><strong>Sep 2026:</strong> Dynamics 365 F&amp;O AI Readiness &amp; Agentic ERP</li>
+              <li><strong>May 2026:</strong> Cutting ETL Costs by $300K (10x replication)</li>
+              <li><strong>Mar 2026:</strong> Bridging Smiles CSR &amp; 2026 UPPO SafeChief Exhibit</li>
+              <li><strong>Mar 2025:</strong> SafeChief Banking Compliance Launch</li>
+            </ul>
+          </div>
+          <a class="lnk" href="https://www.linkedin.com/company/yottaflexai/posts/" target="_blank" rel="noopener">Open LinkedIn Posts &#8599;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Contact Form, Global Offices & Sources -->
+<section class="sec sec-alt" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="sec-kicker">Connect With YottaFlex.ai</span>
+        <h2 class="sec-title">Contact Us &amp; Global Offices</h2>
+        <p class="sec-desc">Send an inquiry with instant validation or connect directly with our global offices across North America, India, and Colombia.</p>
+      </div>
+    </div>
+
+    <div class="contact-grid rv">
+      <div class="card">
+        <span class="tag">Project &amp; Enterprise Inquiry</span>
+        <h3 style="margin-bottom:14px">Start a Conversation</h3>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field" id="f-name">
+              <label for="cName">Full Name *</label>
+              <input id="cName" type="text" placeholder="Jane Doe" required>
+              <span class="err-msg"></span>
+            </div>
+            <div class="field" id="f-email">
+              <label for="cEmail">Work Email *</label>
+              <input id="cEmail" type="email" placeholder="jane@company.com" required>
+              <span class="err-msg"></span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="cOrg">Company / Organization</label>
+              <input id="cOrg" type="text" placeholder="Enterprise Corp">
+            </div>
+            <div class="field">
+              <label for="cTopic">Inquiry Topic</label>
+              <select id="cTopic">
+                <option value="AI & ML Engineering">AI &amp; ML Engineering</option>
+                <option value="YottaBuilder.ai Platform">YottaBuilder.ai Platform</option>
+                <option value="SafeChief Compliance">SafeChief Compliance</option>
+                <option value="Cloud, Data & Dynamics 365">Cloud, Data &amp; Dynamics 365</option>
+                <option value="Careers / General">Careers / General</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="f-msg">
+            <label for="cMsg">Project Details / Message *</label>
+            <textarea id="cMsg" rows="4" placeholder="Tell us about your timeline, goals, or technical stack..." required></textarea>
+            <span class="err-msg"></span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+            <button class="btn-primary" type="submit">Validate &amp; Prepare Inquiry &rarr;</button>
+            <a class="lnk" style="margin:0" href="https://yottaflex.ai/contact/" target="_blank" rel="noopener">Official Contact Form &#8599;</a>
+          </div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div>
+        <div class="grid g-2" id="locs"></div>
+        <div class="note" style="margin-top:14px">
+          <strong>Direct Contact:</strong> <a href="tel:+18047817090">+1 (804) 781-7090</a> &bull; <a href="mailto:contactus@yottaflex.ai">contactus@yottaflex.ai</a><br>
+          <span class="mute" style="font-size:.82rem">Note: The About page summarizes hubs as “VA &middot; TX &middot; NC &middot; Hyderabad”, while the website footer lists Glen Allen (VA), Toronto, Hyderabad, and Medellín.</span>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <span class="tag blue">Verified Source Directory</span>
+          <ul id="links" style="columns:2;column-gap:16px;padding-left:18px;margin:8px 0 0;font-size:.86rem"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <img class="footer-bg" src="https://yottaflex.ai/wp-content/uploads/2026/02/bg_footer_2.jpg.png" alt="Circuit board background">
+  <div class="wrap">
+    <div class="footer-cta">
+      <div>
+        <span class="tag">Human-Led &bull; AI-Accelerated</span>
+        <h2 style="font-size:clamp(1.5rem,3vw,2.15rem);margin-bottom:10px">Turn Months of Development Into Weeks.</h2>
+        <p style="color:#D8DEEE;margin:0 0 18px">Explore YottaBuilder.ai, SafeChief, or dedicated enterprise AI engineering teams.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn-primary" href="#contact">Send Inquiry</a>
+          <a class="btn-ghost" href="https://yottaflex.ai/careers/" target="_blank" rel="noopener">Explore Careers &#8599;</a>
+        </div>
+      </div>
+      <img src="https://yottaflex.ai/wp-content/uploads/2026/02/footer_img_1-1.png" alt="YottaFlex AI Technology Illustration">
+    </div>
+
+    <div class="footer-cols">
+      <div>
+        <img src="https://yottaflex.ai/wp-content/uploads/elementor/thumbs/63ff9802-da4b-4575-95e4-e897053b6fd8-e1772615889553-rvlbyvmzomuhiwd46n6sumothvcgswiflhh4yk308w.png" alt="YottaFlex.ai Logo" style="height:36px;margin-bottom:12px;filter:brightness(1.25)">
+        <p style="color:#B4BDD6;font-size:.88rem">Building intelligent platforms that think, adapt, and evolve—backed by 150+ professionals across North America, India, and Latin America.</p>
+        <div class="social-row">
+          <a class="social-pill" href="https://www.linkedin.com/company/yottaflexai/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a class="social-pill" href="https://www.facebook.com/yottatechports" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
+          </a>
+          <a class="social-pill" href="https://yottaflex.ai/" target="_blank" rel="noopener" aria-label="Official Website">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#leadership">Leadership</a></li>
+          <li><a href="#services">Services</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Platforms &amp; More</h4>
+        <ul>
+          <li><a href="#projects">Projects &amp; Platforms</a></li>
+          <li><a href="#insights">Analytics &amp; Insights</a></li>
+          <li><a href="https://yottabuilder.ai/" target="_blank" rel="noopener">YottaBuilder.ai &#8599;</a></li>
+          <li><a href="https://safechief.com/" target="_blank" rel="noopener">SafeChief.com &#8599;</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Headquarters</h4>
+        <ul>
+          <li style="color:#D8DEEE;font-size:.86rem">5380 Twin Hickory Rd, Glen Allen, Virginia 23059-5682</li>
+          <li><a href="tel:+18047817090">+1 (804) 781-7090</a></li>
+          <li><a href="mailto:contactus@yottaflex.ai">contactus@yottaflex.ai</a></li>
+          <li><a href="https://yottaflex.ai/" target="_blank" rel="noopener">https://yottaflex.ai/ &#8599;</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Copyright &copy; 2026 YottaFlex.ai Inc. All Rights Reserved.</span>
+      <span>Verified Corporate Website &amp; Intelligence Platform</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Gallery Lightbox Modal -->
+<div class="modal-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+  <div class="modal-box" style="max-width:920px">
+    <button class="modal-close" id="lbClose" type="button" aria-label="Close preview">&times;</button>
+    <img id="lbImg" src="" alt="" style="width:100%;max-height:70vh;object-fit:contain;background:#06071A">
+    <div style="padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <div>
+        <span class="tag" id="lbCat" style="margin-bottom:4px"></span>
+        <h3 id="lbTitle"></h3>
+      </div>
+      <a class="lnk" id="lbLink" href="#" target="_blank" rel="noopener" style="margin:0">Open Source Post &#8599;</a>
+    </div>
+  </div>
+</div>
+
+<!-- Leader Detail Modal -->
+<div class="modal-backdrop" id="leaderModal" role="dialog" aria-modal="true" aria-label="Leader profile">
+  <div class="modal-box" style="max-width:540px;padding:26px">
+    <button class="modal-close" id="lmClose" type="button" aria-label="Close profile">&times;</button>
+    <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px">
+      <div class="leader-avatar" id="lmAvatar" style="width:96px;height:96px"></div>
+      <div>
+        <span class="tag purple" id="lmTag">Executive Leadership</span>
+        <h3 id="lmName" style="font-size:1.5rem"></h3>
+        <p id="lmRole" class="mute" style="margin:2px 0 0;font-weight:600"></p>
+      </div>
+    </div>
+    <p id="lmBio" class="mute"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px">
+      <a class="btn-primary" id="lmLinkedIn" href="#" target="_blank" rel="noopener">View LinkedIn Profile &#8599;</a>
+      <button class="expand-btn" id="lmUploadBtn" type="button" style="margin:0;min-height:44px">Upload Custom Photo</button>
+    </div>
+  </div>
+</div>
+
+<button id="toTop" type="button" aria-label="Back to top">&uarr;</button>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const U = "https://yottaflex.ai/";
+const W = 'target="_blank" rel="noopener"';
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fallbackImg = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 450'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%230E153A'/><stop offset='1' stop-color='%2302E0B8' stop-opacity='0.35'/></linearGradient></defs><rect width='800' height='450' fill='url(%23g)'/><text x='50%' y='50%' fill='%23BFC0CE' font-family='sans-serif' font-size='26' text-anchor='middle'>YottaFlex.ai</text></svg>";
+
+const KP = [
+  [150, "+", "Professionals Worldwide"],
+  [10098, "", "LinkedIn Followers"],
+  [11, "", "Industries Served"],
+  [11, "", "Solutions & Services"],
+  [2, "", "Flagship AI Platforms"],
+  [4, "", "Global Offices"]
+];
+
+const PILLARS = [
+  {icon: "https://yottaflex.ai/wp-content/uploads/2026/02/icon_4.png", tag: "Heritage", title: "Battle-Tested Expertise", desc: "A decade of Fortune 500 enterprise delivery, blending deep architecture with agile execution."},
+  {icon: "https://yottaflex.ai/wp-content/uploads/2026/02/icon_5.png", tag: "AI Platform", title: "AI That Actually Builds", desc: "Powered by YottaBuilder.ai—turning raw requirements into buildable, governed repositories with approval gates."},
+  {icon: "https://yottaflex.ai/wp-content/uploads/2026/02/icon_6.png", tag: "Full Lifecycle", title: "Engineered. Deployed. Supported.", desc: "24/7 global production coverage across North America, India, and Colombia with < 2-week ramp-up."}
+];
+
+const PROC = [
+  ["01 Discovery", "They arrive with a working prototype, so talks are hands-on."],
+  ["02 AI Builder", "AI engineers and YottaBuilder.ai get you to the last mile in days."],
+  ["03 Last Mile", "Senior engineers refine, connect, and tune where people matter most."],
+  ["04 Support", "Ongoing 24/7 monitoring for stability, security, and upkeep."]
+];
+
+// Verified Leaders from https://www.yottatechports.com/our-leadership/
+const LEAD = [
+  {
+    name: "Srinivas Alladi",
+    role: "Chief Executive Officer",
+    initials: "SA",
+    photo: "https://www.yottatechports.com/wp-content/uploads/2024/03/srini.png",
+    linkedin: "https://www.linkedin.com/in/srinivasalladi/",
+    bio: "Chief Executive Officer listed on the official Yotta Tech Ports / YottaFlex leadership page, guiding enterprise AI software delivery across global hubs. (Detailed personal biography is not published on the source page.)"
+  },
+  {
+    name: "Manasa Alladi",
+    role: "Chief Financial Officer",
+    initials: "MA",
+    photo: "https://www.yottatechports.com/wp-content/uploads/2024/03/Manasa-Alladi.jpg",
+    linkedin: "https://www.linkedin.com/in/manasa-alladi-592a9520/",
+    bio: "Chief Financial Officer listed on the official company leadership page, overseeing financial governance and corporate operations. (Detailed personal biography is not published on the source page.)"
+  },
+  {
+    name: "Venkat Sajjanapu",
+    role: "Chief Architect",
+    initials: "VS",
+    photo: "https://www.yottatechports.com/wp-content/uploads/2024/03/venkat.png",
+    linkedin: "https://www.linkedin.com/in/venkatesh-sj/",
+    bio: "Chief Architect listed on the official company leadership page, shaping enterprise software architecture and cloud engineering standards. (Detailed personal biography is not published on the source page.)"
+  },
+  {
+    name: "Rahul Kiran Chanti",
+    role: "Managing Director",
+    initials: "RC",
+    photo: "https://www.yottatechports.com/wp-content/uploads/2024/03/rahulkiran.png",
+    linkedin: "https://www.linkedin.com/in/chanti-rahulkiran-40389253/",
+    bio: "Managing Director listed on the official company leadership page, supporting enterprise delivery and regional operations. (Detailed personal biography is not published on the source page.)"
+  },
+  {
+    name: "Prasanna Godugu",
+    role: "India Head - VP",
+    initials: "PG",
+    photo: "https://www.yottatechports.com/wp-content/uploads/2024/03/prasanna.png",
+    linkedin: "https://www.linkedin.com/in/prasanna-godugu-4b57bb1/",
+    bio: "India Head & Vice President listed on the official company leadership page, leading engineering operations in Hyderabad. (Detailed personal biography is not published on the source page.)"
+  },
+  {
+    name: "Avinash Badhrayan",
+    role: "Technology Director",
+    initials: "AB",
+    photo: "https://www.yottatechports.com/wp-content/uploads/2024/03/avinash.png",
+    linkedin: "https://www.linkedin.com/in/avinash-badhrayan-b989221/",
+    bio: "Technology Director listed on the official company leadership page, driving technical execution and platform delivery. (Detailed personal biography is not published on the source page.)"
+  }
+];
+
+const IND = {
+  "Energy & Oil Gas": "Predictive maintenance, safety monitoring and automation for energy-heavy operations.",
+  "Financial Services": "Fraud detection, automated compliance, better customer experience and data security.",
+  "Non-Profits": "Data analytics, migrations, mobile and AR apps and project management.",
+  "Healthcare": "AI for diagnostics, workflow automation, data security and compliance.",
+  "Telecom & Networks": "Predictive maintenance, capacity planning, network testing and smarter service.",
+  "Legal": "Document analysis, contract drafting, compliance review and case management.",
+  "Accounting": "Digital transformation, data migration, cloud setup and workplace automation.",
+  "Sports & Entertainment": "AI mobile apps and unified POS integration to engage customers.",
+  "Real Estate": "Property management, market forecasting and automated valuations.",
+  "Retail": "Personalized customer experiences, optimized supply chains and boosted sales performance with AI-powered insights and automation.",
+  "Public Sector": "Secure AI for citizen services, governance and data-driven policy."
+};
+
+const OFF = [
+  {cat: "Solutions", title: "AI Transformation", slug: "ai-transformation-2/", img: "https://yottaflex.ai/wp-content/uploads/2026/03/240_F_1260622068_KBV00hBQz0QN7rYtYXTGLisokn2kOJSP.jpg", summary: "Practical, governed enterprise AI adoption moving from POC to production in weeks.", details: "Integrates OpenAI, Anthropic, AWS Bedrock, LangChain, and Pinecone with human-in-the-loop governance."},
+  {cat: "Solutions", title: "Big Data & Analytics", slug: "big-data-analytics-2/", img: "https://yottaflex.ai/wp-content/uploads/2026/03/Data-Ingestion-from-Various-Source-Systems-and-Its-Scale-s-2048x1152-1-1024x576.webp", summary: "Enterprise lakehouse pipelines, high-volume replication, and strategic business intelligence.", details: "Includes real-world ETL optimization case studies cutting costs by $300K while replicating thousands of tables daily."},
+  {cat: "Solutions", title: "Digital Transformation", slug: "digital-transformation/", img: "https://yottaflex.ai/wp-content/uploads/2026/03/240_F_1825317475_gXDrj63dE62LYjzF6J4xc9vdpXKhWZni.jpg", summary: "Modernizing legacy platforms into agile, cloud-ready digital operating models.", details: "Backed by 50+ enterprise engagements, 3x faster team ramp-up, and 98% reported client retention."},
+  {cat: "Solutions", title: "Enterprise Software", slug: "enterprise-software-2/", img: "https://yottaflex.ai/wp-content/uploads/2026/02/img.png", summary: "Mission-critical business systems engineered for scalability, security, and maintainability.", details: "Covers ERP modernization, workflow orchestration, and custom enterprise platforms."},
+  {cat: "Solutions", title: "Cloud Solutions", slug: "cloud-solutions-2/", img: "https://yottaflex.ai/wp-content/uploads/2026/02/blade-servers-background.jpg", summary: "Multi-cloud architecture, cost optimization, and resilient infrastructure across AWS, Azure, and GCP.", details: "Supports cloud migrations, Kubernetes orchestration, and hybrid on-premise deployments."},
+  {cat: "Services", title: "AI and ML Engineering", slug: "ai-and-ml-engineering/", img: "https://yottaflex.ai/wp-content/uploads/2026/02/1_aSC3odScNMyz7Y6MZvqJ1Q-1024x576.jpg", summary: "Agentic AI workflows, conversational assistants, custom ML models, and MLOps pipelines.", details: "Built by AI-native forward-deployed engineers trained on governed production AI delivery."},
+  {cat: "Services", title: "Custom Software Development", slug: "custom-software-development/", img: "https://yottaflex.ai/wp-content/uploads/2026/03/dee2e438-4817-4219-b8cc-3973d2b5e9c6.avif", summary: "Full-stack web, mobile, and enterprise backend platforms engineered for long-term scale.", details: "Available via Project Based, Dedicated Teams, or Staff Augmentation engagement models."},
+  {cat: "Services", title: "Data Engineering", slug: "data-engineering/", img: "https://yottaflex.ai/wp-content/uploads/2026/03/Data-Standardization-and-Enrichment-2048x1152-1-1024x576-1.webp", summary: "Reliable data ingestion, standardization, enrichment, and warehouse serving architectures.", details: "Transforms fragmented source systems into governed, analytics-ready enterprise datasets."},
+  {cat: "Services", title: "Cloud & DevOps", slug: "cloud-devops-2/", img: "https://yottaflex.ai/wp-content/uploads/2026/02/services-sec-home-page-4.png", summary: "Automated CI/CD pipelines, infrastructure-as-code, observability, and zero-downtime releases.", details: "Seamless integration with GitHub/GitLab, Kubernetes, AWS, Azure, and Google Cloud."},
+  {cat: "Services", title: "Quality Analysis, Maintenance & Support", slug: "quality-analysis-maintenance-and-support/", img: "https://yottaflex.ai/wp-content/uploads/2026/03/How-We-Helped-a-National-Telecom-Giant-Reduce-QA-Time-by-40-2048x1152-1-1024x576-1.webp", summary: "Automated testing, performance engineering (99.9% uptime), and 24/7 production support.", details: "Featured case study: Helped a national telecom giant reduce QA cycle time by 40%."},
+  {cat: "Services", title: "MS Dynamics 365", slug: "ms-dynamics-365/", img: "https://yottaflex.ai/wp-content/uploads/2026/09/f25f4ea5-9050-4599-84c6-c06cc7899b86-1024x576.png", summary: "Dynamics 365 Finance & Operations modernization, AI readiness, and agentic ERP workflows.", details: "Backed by published 2026 insights on evolving Dynamics 365 into an AI-enabled operating system."}
+];
+
+const CMP = [
+  ["Requirements", "Disconnected AI tools with no shared context. No single source of truth anywhere.", "Requirements flow through a structured pipeline, from raw input to validated context."],
+  ["Operations", "Switching AI costs months of rework. Zero visibility into what was generated.", "Swap Claude, GPT-4o, Gemini, or Llama anytime. Complete compliance trail built in."],
+  ["Generation", "Code snippets with no traceability to what was actually required.", "AI generates code with full lineage. Every function is traceable to a backlog item."],
+  ["Quality", "AI errors cascade downstream. By the time you notice, three features are broken.", "Built-in decision points where humans review and approve before AI proceeds."],
+  ["Integration", "Isolated fragments that don't form a buildable, deployable repository.", "Outputs a complete, buildable codebase with proper file structure for GitHub."],
+  ["Outcome", "A pile of disconnected AI outputs someone has to manually stitch together.", "A complete, auditable, deployable codebase. Built by AI, governed by humans, traceable end to end."]
+];
+
+const FLOW = {
+  esc: [
+    ["Force Open", "Start drill or non-drill access, with photos and witness records."],
+    ["Check-In Contents", "List each item with tamper-evident imaging and barcodes."],
+    ["Ship / Audit", "Move unclaimed property with full chain-of-custody tracking."],
+    ["Checkout & Escheat", "File state transfers or returns with a complete audit trail."]
+  ],
+  sdb: [
+    ["Box Inventory", "One list of boxes, availability and branch."],
+    ["Allotment", "Assign boxes, set sizes, create digital rental agreements."],
+    ["Vault Access", "Log every access with timestamps and dual control."],
+    ["SDB Surrender", "Process closures, dues clearance and final reconciliation."]
+  ]
+};
+
+const ECO = {
+  "AI Models": ["Claude", "GPT-4o", "Gemini", "Llama", "Any LLM"],
+  "Cloud": ["AWS", "Azure", "Google Cloud", "On-Premise"],
+  "Dev Tools": ["GitHub / GitLab", "Jira / Linear", "Slack", "CI/CD"],
+  "Governance": ["SOC 2 Ready", "RBAC & SSO", "Audit Logs", "Approval Gates", "Traceability"]
+};
+
+const GALLERY = [
+  {cat: "Offices", title: "YottaFlex.ai New Office Opening", img: "https://yottaflex.ai/wp-content/uploads/2026/03/new-office-1-1536x806-1-1024x537.jpeg", url: U + "yottaflex-new-office/"},
+  {cat: "Offices", title: "Collaborative Workspace & Engineering Floor", img: "https://yottaflex.ai/wp-content/uploads/2026/03/new-office-2-1536x1024-1.jpeg", url: U + "yottaflex-new-office/"},
+  {cat: "Offices", title: "Modern Office Interior & Meeting Bays", img: "https://yottaflex.ai/wp-content/uploads/2026/03/new-office-3-1536x1024-1.jpeg", url: U + "yottaflex-new-office/"},
+  {cat: "Offices", title: "Hyderabad Office Launch", img: "https://yottaflex.ai/wp-content/uploads/2026/03/new-office-4-1536x1024-1.jpeg", url: U + "yottaflex-new-office/"},
+  {cat: "Team & Milestones", title: "Company All-Hands Gathering", img: "https://yottaflex.ai/wp-content/uploads/2026/03/allhands-1536x1152-1.jpeg", url: U + "all-hands-meeting/"},
+  {cat: "Team & Milestones", title: "6th Anniversary & Ethnic Wear Day", img: "https://yottaflex.ai/wp-content/uploads/2026/03/6thAnniversary.jpeg", url: U + "6th-anniversary-celebrations-and-ethnic-wear/"},
+  {cat: "Team & Milestones", title: "Rajiv Nagar Leadership Visit", img: "https://yottaflex.ai/wp-content/uploads/2026/03/rj1-1536x1152-1-1024x768.jpeg", url: U + "embracing-collaboration-a-reflection-on-rajiv-nagars-inspirational-visit-and-insights/"},
+  {cat: "Team & Milestones", title: "Year-End Celebrations", img: "https://yottaflex.ai/wp-content/uploads/2026/03/year-end-2023-2.jpeg", url: U + "ytp-year-end-celebrations-2023/"},
+  {cat: "Social Givebacks", title: "Bridging Smiles: School for Differently-Abled Children", img: "https://yottaflex.ai/wp-content/uploads/2026/03/image-1.jpeg", url: U + "bridging-smiles-companys-csr-initiative-at-school-for-differently-abled-children/"},
+  {cat: "Social Givebacks", title: "Vikasam School & Tribal Residential School Visit", img: "https://yottaflex.ai/wp-content/uploads/2026/03/Vikasam-1-1536x865-1.jpeg", url: U + "continuing-our-commitment-to-change-visiting-vikasam-school-and-the-government-tribal-residential-school-for-girls/"},
+  {cat: "Social Givebacks", title: "Community & Progress CSR Initiative", img: "https://yottaflex.ai/wp-content/uploads/2026/03/csr-tgmodel-4-1536x1153-1.jpeg", url: U + "making-a-difference-our-commitment-to-community-and-progress/"},
+  {cat: "Social Givebacks", title: "Greening Lives at Old Age Home", img: "https://yottaflex.ai/wp-content/uploads/2026/03/oldagecs6-1536x1157-1.jpg", url: U + "greening-lives-csr-effort-brings-nature-to-old-age-home/"}
+];
+
+const BLOGS = [
+  {cat: "AI & Dynamics 365", date: "2026-09-22", title: "The Dynamics 365 F&O AI Readiness Checklist: 7 Questions to Ask Before You Pilot an Agent", img: "https://yottaflex.ai/wp-content/uploads/2026/09/f25f4ea5-9050-4599-84c6-c06cc7899b86-1024x576.png", url: U + "the-dynamics-365-fo-ai-readiness-checklist-7-questions-to-ask-before-you-pilot-an-agent/", summary: "Essential readiness criteria before deploying autonomous financial agents in Microsoft Dynamics 365." },
+  {cat: "AI & Dynamics 365", date: "2026-09-17", title: "Dynamics 365 Finance & Operations in 2026: From ERP to Agentic ERP", img: "https://yottaflex.ai/wp-content/uploads/2026/09/c05aaebe-236a-4b52-b741-0b3ff5bfcdfd-1024x576.png", url: U + "dynamics-365-finance-operations-in-2026-from-erp-to-agentic-erp/", summary: "How modern enterprise resource planning is shifting toward AI-assisted operational orchestration." },
+  {cat: "AI & Dynamics 365", date: "2026-09-17", title: "Dynamics 365 Isn’t Just Your ERP Anymore. It’s Becoming Your Operating System.", img: "https://yottaflex.ai/wp-content/uploads/2026/09/df7aec28-544c-4051-9783-db70f47aabc1-1024x576.png", url: U + "dynamics-365-isnt-just-your-erp-anymore-its-becoming-your-operating-system/", summary: "Connecting finance, operations, and AI insights into a single intelligent enterprise backbone." },
+  {cat: "Engineering", date: "2026-05-11", title: "Cutting ETL Costs by $300K While Replicating Thousands of Tables Daily", img: "https://yottaflex.ai/wp-content/uploads/2026/05/AdobeStock_2010848734-1024x572.jpeg", url: U + "cutting-etl-costs-by-300k-while-replicating-thousands-of-tables-daily/", summary: "Engineering deep dive on building a 10x faster enterprise data replication pipeline." },
+  {cat: "Company & CSR", date: "2026-03-02", title: "Bridging Smiles: Company’s CSR Initiative at School for Differently-Abled Children", img: "https://yottaflex.ai/wp-content/uploads/2026/03/image-1.jpeg", url: U + "bridging-smiles-companys-csr-initiative-at-school-for-differently-abled-children/", summary: "YottaFlex.ai teams supporting educational and community initiatives for children." },
+  {cat: "Engineering", date: "2025-07-15", title: "QuickFixGolf: How We Helped Transform Golf Coaching with a Smart App", img: "https://yottaflex.ai/wp-content/uploads/2026/02/QFG-1024x683.png", url: U + "quickfixgolf-how-we-helped-transform-golf-coaching-with-a-smart-app/", summary: "Case study on mobile application engineering for intelligent sports coaching." },
+  {cat: "Engineering", date: "2025-06-27", title: "Data-Driven Growth: Empowering Businesses and Nonprofits with Strategic Intelligence", img: "https://yottaflex.ai/wp-content/uploads/2026/02/Lumino-1024x683.png", url: U + "data-driven-growth-empowering-businesses-and-nonprofits-with-strategic-intelligence/", summary: "Enabling start-ups, enterprises, and nonprofits with modern analytics infrastructure." },
+  {cat: "AI & Dynamics 365", date: "2025-06-24", title: "AI in Action: Revolutionizing Testing Labs with Virtual Lab Assistants", img: "https://yottaflex.ai/wp-content/uploads/2026/03/Apollo00-1024x683.png", url: U + "ai-in-action-revolutionizing-testing-labs-with-virtual-lab-assistants/", summary: "Deploying virtual AI assistants to boost reliability and throughput in network testing labs." },
+  {cat: "Engineering", date: "2025-06-16", title: "99.9% Uptime: Strategic Performance Testing for Telecom Success", img: "https://yottaflex.ai/wp-content/uploads/2026/02/Picture-1-1024x683.png", url: U + "99-9-uptime-strategic-performancetesting-for-telecom-success/", summary: "Performance engineering practices ensuring mission-critical telecom availability." },
+  {cat: "Engineering", date: "2025-05-15", title: "How We Helped a National Telecom Giant Reduce QA Time by 40%", img: "https://yottaflex.ai/wp-content/uploads/2026/03/How-We-Helped-a-National-Telecom-Giant-Reduce-QA-Time-by-40-2048x1152-1-1024x576-1.webp", url: U + "how-we-helped-a-national-telecom-giant-reduce-qa-time-by-40/", summary: "Streamlining large-scale telecom quality assurance through automation." },
+  {cat: "Engineering", date: "2025-05-05", title: "Data Serving to Various Consumers", img: "https://yottaflex.ai/wp-content/uploads/2026/03/Hero-Image-2048x1152-1-1024x576.webp", url: U + "data-serving-to-various-consumers/", summary: "Architectural patterns for serving standardized enterprise data across downstream consumers." },
+  {cat: "AI & Dynamics 365", date: "2025-04-22", title: "From Manual to Magical: AI and RPA in Modern Business Workflows", img: "https://yottaflex.ai/wp-content/uploads/2026/02/1_aSC3odScNMyz7Y6MZvqJ1Q-1024x576.jpg", url: U + "from-manual-to-magical-ai-and-rpa-in-modern-business-workflows/", summary: "Combining generative AI and robotic process automation for enterprise operations." },
+  {cat: "Company & CSR", date: "2025-04-14", title: "Continuing Our Commitment to Change: Visiting Vikasam & Tribal Residential School", img: "https://yottaflex.ai/wp-content/uploads/2026/03/Vikasam-1-1536x865-1.jpeg", url: U + "continuing-our-commitment-to-change-visiting-vikasam-school-and-the-government-tribal-residential-school-for-girls/", summary: "Ongoing educational outreach and community support." },
+  {cat: "Engineering", date: "2025-04-11", title: "Data Standardization and Enrichment", img: "https://yottaflex.ai/wp-content/uploads/2026/03/Data-Standardization-and-Enrichment-2048x1152-1-1024x576-1.webp", url: U + "data-standardization-and-enrichment/", summary: "Cleaning, enriching, and governing ingested datasets at enterprise scale." },
+  {cat: "Company & CSR", date: "2025-03-20", title: "Making a Difference: Our Commitment to Community and Progress", img: "https://yottaflex.ai/wp-content/uploads/2026/03/csr-tgmodel-4-1536x1153-1.jpeg", url: U + "making-a-difference-our-commitment-to-community-and-progress/", summary: "Corporate social responsibility highlights across local school initiatives." },
+  {cat: "Product News", date: "2025-03-12", title: "YottaFlex.ai, Inc. Introduces SafeChief: Revolutionizing Unclaimed Safe Deposit Box Compliance", img: "https://yottaflex.ai/wp-content/uploads/2026/03/revolutionizing-secure-storage-management-with-safechief-1024x576.png", url: U + "yotta-flex-inc-introduces-safechief-revolutionizing-unclaimed-safe-deposit-box-compliance/", summary: "Official launch of SafeChief for banks and financial institutions." },
+  {cat: "Company & CSR", date: "2024-04-01", title: "YottaFlex.ai New Office", img: "https://yottaflex.ai/wp-content/uploads/2026/03/new-office-1-1536x806-1-1024x537.jpeg", url: U + "yottaflex-new-office/", summary: "Grand opening of the expanded YottaFlex.ai workplace." },
+  {cat: "Company & CSR", date: "2024-03-25", title: "Embracing Collaboration: A Reflection on Rajiv Nagar’s Inspirational Visit", img: "https://yottaflex.ai/wp-content/uploads/2026/03/rj1-1536x1152-1-1024x768.jpeg", url: U + "embracing-collaboration-a-reflection-on-rajiv-nagars-inspirational-visit-and-insights/", summary: "Team collaboration session and leadership reflections." },
+  {cat: "Company & CSR", date: "2024-01-19", title: "6th Anniversary Celebrations and Ethnic Wear", img: "https://yottaflex.ai/wp-content/uploads/2026/03/6thAnniversary.jpeg", url: U + "6th-anniversary-celebrations-and-ethnic-wear/", summary: "Celebrating six years of engineering delivery and company culture." },
+  {cat: "Company & CSR", date: "2023-12-17", title: "YTP Year End Celebrations - 2023", img: "https://yottaflex.ai/wp-content/uploads/2026/03/year-end-2023-2.jpeg", url: U + "ytp-year-end-celebrations-2023/", summary: "Celebrating a year of team achievements and milestones." },
+  {cat: "Company & CSR", date: "2023-12-06", title: "All Hands Meeting", img: "https://yottaflex.ai/wp-content/uploads/2026/03/allhands-1536x1152-1.jpeg", url: U + "all-hands-meeting/", summary: "Company-wide alignment, roadmap updates, and team highlights." },
+  {cat: "Company & CSR", date: "2023-08-05", title: "Greening Lives: CSR Effort Brings Nature to Old Age Home", img: "https://yottaflex.ai/wp-content/uploads/2026/03/oldagecs6-1536x1157-1.jpg", url: U + "greening-lives-csr-effort-brings-nature-to-old-age-home/", summary: "Environmental & community volunteering initiative." },
+  {cat: "Company & CSR", date: "2022-12-29", title: "Spreading Warmth: Company’s Winter Blanket Drive for the Homeless", img: "https://yottaflex.ai/wp-content/uploads/2026/03/Picsart_22-12-30_21-54-36-800-1536x1536-1.jpg", url: U + "spreading-warmth-companys-winter-blanket-drive-for-the-homeless/", summary: "Annual winter community outreach drive." },
+  {cat: "Company & CSR", date: "2022-12-11", title: "YTP Year End Celebrations - 2022", img: "https://yottaflex.ai/wp-content/uploads/2026/03/2022-4-1536x1152-1-1024x768.jpeg", url: U + "ytp-year-end-celebrations-2022/", summary: "Team retreat and year-end milestone celebrations." }
+];
+
+const JOBS = [
+  {title: "Forward Deployed Engineer (FDE)", loc: "Multiple / 10 Positions", exp: "4+ yrs", status: "Open", url: U + "forward-deployed-engineer-fde/"},
+  {title: "AI Product Manager", loc: "India (Full-Time)", exp: "3–6 yrs", status: "Open", url: U + "ai-product-manager/"},
+  {title: "Data Engineers", loc: "Hyderabad (2 Positions)", exp: "Experienced", status: "Open", url: U + "data-engineers/"},
+  {title: "Lead Data Engineer", loc: "Hyderabad", exp: "Senior", status: "Open", url: U + "lead-data-engineer/"},
+  {title: "Senior Principal Data Lead", loc: "Glen Allen, VA", exp: "Principal", status: "Open", url: U + "senior-principal-data-lead/"},
+  {title: "Enterprise Data Warehouse (EDW) Engineer", loc: "Full-Time, Permanent", exp: "Experienced", status: "Open", url: U + "enterprise-data-warehouse-edw-engineer/"},
+  {title: "Full Stack Lead Engineer", loc: "Hyderabad, India (On-site)", exp: "8+ yrs", status: "Open", url: U + "full-stack-lead-engineer/"},
+  {title: "SAP IS-U / CRM Techno-Functional ABAP Developer", loc: "USA · Remote", exp: "Experienced", status: "Open", url: U + "sap-is-u-crm-techno-functional-abap-developer/"},
+  {title: "Backend Developer (Node.js + TypeScript)", loc: "Kondapur, Hyderabad", exp: "5–8 yrs", status: "Open", url: U + "backend-developer-node-js-typescript/"},
+  {title: "Full Stack Developer", loc: "Full-Time", exp: "Experienced", status: "Open", url: U + "full-stack-developer/"},
+  {title: "Associate AI Forward Deployed Engineer", loc: "Hyderabad", exp: "0–3 yrs", status: "Closed", url: U + "ai-forward-deploy-engineer-ai-fde/"},
+  {title: "Associate Data Forward Deployed Engineer", loc: "Hyderabad", exp: "0–3 yrs", status: "Closed", url: U + "data-engineer-ai-de/"}
+];
+
+const LOC = [
+  ["Glen Allen, Virginia, USA", "5380 Twin Hickory Rd, Virginia 23059-5682", "Headquarters"],
+  ["Toronto, Ontario, Canada", "Suite 670-3300 Bloor Street West, M8X 2X2", "North America Office"],
+  ["Hyderabad, India", "The Business Park, Kondapur, 500084", "Engineering Hub"],
+  ["Medellín, Colombia", "Cra 39 #5a-95, Ofc 709, Edificio Avantgarde, 050021", "LATAM Office"]
+];
+
+const LINKS = [
+  ["Official Website", U], ["About Us", U + "about-us/"], ["YottaBuilder.ai", "https://yottabuilder.ai/"],
+  ["SafeChief.com", "https://safechief.com/"], ["Solutions", U + "solutions/"], ["Services", U + "services/"],
+  ["Blog & Insights", U + "blog/"], ["Social Givebacks", U + "social-givebacks-2/"], ["Partnership", U + "partnership/"],
+  ["Careers", U + "careers/"], ["Contact", U + "contact/"], ["LinkedIn (Official)", "https://www.linkedin.com/company/yottaflexai/"],
+  ["LinkedIn (Legacy)", "https://www.linkedin.com/company/yotta-tech-ports/"], ["Facebook", "https://www.facebook.com/yottatechports"],
+  ["Leadership Source", "https://www.yottatechports.com/our-leadership/"]
+];
+
+// Orbit
+const ring = (el, arr) => {
+  arr.forEach((t, i) => {
+    const a = (360 / arr.length) * i;
+    const e = document.createElement("i");
+    e.style.transform = `rotate(${a}deg) translate(var(--rad)) rotate(${-a}deg)`;
+    e.innerHTML = `<b>${esc(t)}</b>`;
+    el.appendChild(e);
+  });
+};
+$("#r1").style.setProperty("--rad", "min(158px,35vw)");
+$("#r2").style.setProperty("--rad", "min(96px,21vw)");
+ring($("#r1"), ["Claude", "GPT-4o", "Gemini", "Llama", "AWS", "Azure"]);
+ring($("#r2"), ["GitHub", "Jira", "Slack", "CI/CD"]);
+
+// Hero KPIs & Counters
+$("#kpis").innerHTML = KP.map(k => `<div class="trust-kpi"><b data-count="${k[0]}" data-s="${k[1]}">0${k[1]}</b><span>${esc(k[2])}</span></div>`).join("");
+function count(){
+  $$("[data-count]").forEach(el => {
+    const n = +el.dataset.count, s = el.dataset.s;
+    let t0 = null;
+    const step = t => {
+      t0 = t0 || t;
+      const p = Math.min((t - t0) / 1000, 1);
+      el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString() + s;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+// Pillars & Process
+$("#pillars").innerHTML = PILLARS.map(p => `<div class="card h"><img class="pillar-icon" src="${p.icon}" alt="${esc(p.title)}" onerror="this.style.display='none'"><span class="tag">${esc(p.tag)}</span><h3>${esc(p.title)}</h3><p class="mute">${esc(p.desc)}</p></div>`).join("");
+$("#process").innerHTML = PROC.map(p => `<div class="card" style="padding:14px"><h4 style="color:var(--teal);font-size:.96rem;margin-bottom:4px">${esc(p[0])}</h4><p class="mute" style="font-size:.84rem;margin:0">${esc(p[1])}</p></div>`).join("");
+
+// Leadership Cards (Authentic photos + Verified LinkedIn + Interactive Modal + Custom Photo Override)
+const store = k => { try { return localStorage.getItem("ph_" + k); } catch (e) { return null; } };
+let activeLeaderIdx = 0;
+
+function drawLeaders(){
+  $("#leaders").innerHTML = LEAD.map((l, i) => {
+    const customImg = store(i);
+    const src = customImg || l.photo;
+    return `
+      <article class="card h leader-card" data-li="${i}" tabindex="0" role="button" aria-label="View profile of ${esc(l.name)}">
+        <div class="leader-top">
+          <div class="leader-avatar">
+            <img src="${src}" alt="${esc(l.name)} portrait" onerror="this.style.display='none';this.parentElement.textContent='${esc(l.initials)}'">
+          </div>
+          <div>
+            <span class="tag purple" style="margin-bottom:6px">${i === 0 ? "Executive Lead" : "Leadership"}</span>
+            <h3 style="font-size:1.22rem">${esc(l.name)}</h3>
+            <p style="color:var(--teal);font-weight:700;font-size:.88rem;margin:2px 0 0">${esc(l.role)}</p>
+          </div>
+        </div>
+        <p class="mute" style="font-size:.86rem;margin:0">${esc(l.bio)}</p>
+        <div class="leader-actions">
+          <a class="li-pill" href="${l.linkedin}" ${W} onclick="event.stopPropagation()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn &#8599;
+          </a>
+          <span style="font-size:.78rem;color:var(--mute);font-weight:600">Inspect Profile &rarr;</span>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+drawLeaders();
+
+function openLeaderModal(idx){
+  const l = LEAD[idx]; if (!l) return;
+  activeLeaderIdx = idx;
+  const src = store(idx) || l.photo;
+  $("#lmAvatar").innerHTML = `<img src="${src}" alt="${esc(l.name)}" onerror="this.style.display='none';this.parentElement.textContent='${esc(l.initials)}'">`;
+  $("#lmName").textContent = l.name;
+  $("#lmRole").textContent = l.role;
+  $("#lmBio").textContent = l.bio;
+  $("#lmLinkedIn").href = l.linkedin;
+  $("#leaderModal").classList.add("open");
+}
+$("#leaders").onclick = e => {
+  const card = e.target.closest("[data-li]");
+  if (card) openLeaderModal(+card.dataset.li);
+};
+$("#leaders").onkeydown = e => {
+  if (e.key === "Enter" || e.key === " ") {
+    const card = e.target.closest("[data-li]");
+    if (card) { e.preventDefault(); openLeaderModal(+card.dataset.li); }
+  }
+};
+$("#lmClose").onclick = () => $("#leaderModal").classList.remove("open");
+$("#leaderModal").onclick = e => { if (e.target.id === "leaderModal") $("#leaderModal").classList.remove("open"); };
+$("#lmUploadBtn").onclick = () => $("#file").click();
+$("#file").onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try { localStorage.setItem("ph_" + activeLeaderIdx, r.result); } catch (x) {}
+    drawLeaders();
+    openLeaderModal(activeLeaderIdx);
+  };
+  r.readAsDataURL(f);
+};
+
+// Expandables
+document.addEventListener("click", e => {
+  const btn = e.target.closest("[data-expand]");
+  if (!btn) return;
+  const target = document.getElementById(btn.dataset.expand);
+  if (!target) return;
+  const open = target.classList.toggle("open");
+  btn.textContent = btn.textContent.replace(open ? "▾" : "▴", open ? "▴" : "▾");
+});
+
+// Products interactivity
+$$("[data-p]").forEach(b => b.onclick = () => {
+  $$("[data-p]").forEach(x => x.classList.toggle("on", x === b));
+  $("#prod-yb").style.display = b.dataset.p === "yb" ? "" : "none";
+  $("#prod-sc").style.display = b.dataset.p === "sc" ? "" : "none";
+});
+let mode = "with";
+const drawCmp = () => { $("#cmp").innerHTML = CMP.map(r => `<div class="cmp-row"><strong>${esc(r[0])}</strong><span class="${mode === "with" ? "yes" : "no"}">${esc(mode === "with" ? r[2] : r[1])}</span></div>`).join(""); };
+$$("[data-m]").forEach(b => b.onclick = () => { mode = b.dataset.m; $$("[data-m]").forEach(x => x.classList.toggle("on", x === b)); drawCmp(); });
+drawCmp();
+
+let tr = "esc";
+const drawSteps = s => {
+  const a = FLOW[tr];
+  $("#steps").innerHTML = a.map((x, i) => `<button class="step${i === s ? " on" : ""}" type="button" data-i="${i}"><small>STEP ${i + 1}</small><br><strong>${esc(x[0])}</strong></button>`).join("");
+  $("#stepNote").textContent = a[s][1];
+};
+$("#steps").onclick = e => { const b = e.target.closest(".step"); if (b) drawSteps(+b.dataset.i); };
+$$("[data-t]").forEach(b => b.onclick = () => { tr = b.dataset.t; $$("[data-t]").forEach(x => x.classList.toggle("on", x === b)); drawSteps(0); });
+drawSteps(0);
+
+// Offerings (Solutions & Services)
+let offFilter = "All";
+$("#offChips").innerHTML = ["All", "Solutions", "Services"].map(x => `<button class="chip${x === "All" ? " on" : ""}" type="button" data-f="${x}">${x}</button>`).join("");
+function drawOff(){
+  const q = $("#q").value.trim().toLowerCase();
+  const list = OFF.filter(o => (offFilter === "All" || o.cat === offFilter) && (o.title + " " + o.summary + " " + o.details).toLowerCase().includes(q));
+  $("#offGrid").innerHTML = list.map((o, idx) => `<article class="card h media-card"><div class="media-thumb"><img src="${o.img}" alt="${esc(o.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"></div><div class="media-body"><span class="tag ${o.cat === "Services" ? "blue" : ""}">${esc(o.cat.slice(0, -1))}</span><h3>${esc(o.title)}</h3><p class="mute">${esc(o.summary)}</p><button class="expand-btn" type="button" data-expand="off-d-${idx}">Details &#9662;</button><div class="expand-body" id="off-d-${idx}">${esc(o.details)}</div><a class="lnk" href="${U + o.slug}" ${W}>Explore on yottaflex.ai &#8599;</a></div></article>`).join("") || '<p class="mute">No matching solutions or services found.</p>';
+}
+$("#offChips").onclick = e => { if (!e.target.dataset.f) return; offFilter = e.target.dataset.f; $$("#offChips .chip").forEach(c => c.classList.toggle("on", c === e.target)); drawOff(); };
+$("#q").oninput = drawOff;
+drawOff();
+
+// Industries
+const indNames = Object.keys(IND);
+$("#indChips").innerHTML = indNames.map((n, i) => `<button class="chip${i ? "" : " on"}" type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");
+const showInd = n => { $("#indCard").innerHTML = `<span class="tag">Industry Focus</span><h3 style="font-size:1.3rem">${esc(n)}</h3><p class="mute" style="font-size:1rem">${esc(IND[n])}</p><a class="lnk" href="${U}solutions/" ${W}>See Industry Solutions &#8599;</a>`; };
+showInd(indNames[0]);
+$("#indChips").onclick = e => { const n = e.target.dataset.n; if (!n) return; $$("#indChips .chip").forEach(c => c.classList.toggle("on", c === e.target)); showInd(n); };
+
+// Ecosystem
+let ec = "All";
+$("#ecoChips").innerHTML = ["All", ...Object.keys(ECO)].map(x => `<button class="chip${x === "All" ? " on" : ""}" type="button" data-e="${esc(x)}">${esc(x)}</button>`).join("");
+function drawEco(){ $("#ecoGrid").innerHTML = Object.entries(ECO).filter(([k]) => ec === "All" || k === ec).flatMap(([k, v]) => v.map(x => `<div class="card h"><span class="tag">${esc(k)}</span><h3>${esc(x)}</h3></div>`)).join(""); }
+$("#ecoChips").onclick = e => { if (!e.target.dataset.e) return; ec = e.target.dataset.e; $$("#ecoChips .chip").forEach(c => c.classList.toggle("on", c === e.target)); drawEco(); };
+drawEco();
+
+// Gallery + Lightbox
+let galFilter = "All";
+$("#galChips").innerHTML = ["All", "Offices", "Team & Milestones", "Social Givebacks"].map(x => `<button class="chip${x === "All" ? " on" : ""}" type="button" data-g="${esc(x)}">${esc(x)}</button>`).join("");
+function drawGal(){
+  const items = GALLERY.filter(g => galFilter === "All" || g.cat === galFilter);
+  $("#galGrid").innerHTML = items.map(g => `<div class="gallery-card" data-gi="${GALLERY.indexOf(g)}" role="button" tabindex="0"><img src="${g.img}" alt="${esc(g.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"><div class="gallery-cap"><small>${esc(g.cat)}</small><strong>${esc(g.title)}</strong></div></div>`).join("");
+}
+$("#galChips").onclick = e => { if (!e.target.dataset.g) return; galFilter = e.target.dataset.g; $$("#galChips .chip").forEach(c => c.classList.toggle("on", c === e.target)); drawGal(); };
+drawGal();
+
+const openLightbox = idx => {
+  const g = GALLERY[idx]; if (!g) return;
+  $("#lbImg").src = g.img; $("#lbImg").alt = g.title; $("#lbCat").textContent = g.cat; $("#lbTitle").textContent = g.title; $("#lbLink").href = g.url;
+  $("#lightbox").classList.add("open");
+};
+$("#galGrid").onclick = e => { const c = e.target.closest("[data-gi]"); if (c) openLightbox(+c.dataset.gi); };
+$("#lbClose").onclick = () => $("#lightbox").classList.remove("open");
+$("#lightbox").onclick = e => { if (e.target.id === "lightbox") $("#lightbox").classList.remove("open"); };
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    $("#lightbox").classList.remove("open");
+    $("#leaderModal").classList.remove("open");
+  }
+});
+
+// News & Careers
+let blogFilter = "All", showAllBlogs = false;
+$("#blogChips").innerHTML = ["All", "AI & Dynamics 365", "Engineering", "Product News", "Company & CSR"].map(x => `<button class="chip${x === "All" ? " on" : ""}" type="button" data-b="${esc(x)}">${esc(x)}</button>`).join("");
+function drawBlogs(){
+  const q = $("#blogQ").value.trim().toLowerCase();
+  const filtered = BLOGS.filter(b => (blogFilter === "All" || b.cat === blogFilter) && (b.title + " " + b.summary + " " + b.cat).toLowerCase().includes(q));
+  const visible = (showAllBlogs || q || blogFilter !== "All") ? filtered : filtered.slice(0, 6);
+  $("#blogGrid").innerHTML = visible.map(b => `<article class="card h media-card"><div class="media-thumb"><img src="${b.img}" alt="${esc(b.title)}" loading="lazy" onerror="this.src='${fallbackImg}'"></div><div class="media-body"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><span class="tag" style="margin:0">${esc(b.cat)}</span><small class="mute">${esc(b.date)}</small></div><h3 style="font-size:1.05rem">${esc(b.title)}</h3><p class="mute">${esc(b.summary)}</p><a class="lnk" href="${b.url}" ${W}>Read Full Article &#8599;</a></div></article>`).join("") || '<p class="mute">No matching articles found.</p>';
+  const btn = $("#toggleAllBlogs");
+  btn.style.display = (filtered.length > 6 && !q && blogFilter === "All") ? "inline-block" : "none";
+  btn.innerHTML = showAllBlogs ? "Show Fewer Articles &#9652;" : `Show All ${filtered.length} Published Articles &#9662;`;
+}
+$("#blogChips").onclick = e => { if (!e.target.dataset.b) return; blogFilter = e.target.dataset.b; $$("#blogChips .chip").forEach(c => c.classList.toggle("on", c === e.target)); drawBlogs(); };
+$("#blogQ").oninput = drawBlogs;
+$("#toggleAllBlogs").onclick = () => { showAllBlogs = !showAllBlogs; drawBlogs(); };
+drawBlogs();
+
+let jobFilter = "All";
+$("#jobChips").innerHTML = ["All", "Open", "Closed"].map(x => `<button class="chip${x === "All" ? " on" : ""}" type="button" data-j="${x}">${x === "All" ? "All (12)" : x === "Open" ? "Open Roles (10)" : "Closed (2)"}</button>`).join("");
+function drawJobs(){
+  const q = $("#jobQ").value.trim().toLowerCase();
+  const list = JOBS.filter(j => (jobFilter === "All" || j.status === jobFilter) && (j.title + " " + j.loc + " " + j.exp).toLowerCase().includes(q));
+  $("#jobGrid").innerHTML = list.map(j => `<article class="card h" style="display:flex;flex-direction:column;justify-content:space-between"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px"><span class="tag ${j.status === "Closed" ? "closed" : ""}" style="margin:0">${esc(j.status)}</span><small class="mute">${esc(j.exp)}</small></div><h3>${esc(j.title)}</h3><p class="mute" style="margin-top:6px">Location: ${esc(j.loc)}</p></div><a class="lnk" href="${j.url}" ${W}>${j.status === "Open" ? "View Role & Apply" : "View Listing"} &#8599;</a></article>`).join("") || '<p class="mute">No matching positions found.</p>';
+}
+$("#jobChips").onclick = e => { if (!e.target.dataset.j) return; jobFilter = e.target.dataset.j; $$("#jobChips .chip").forEach(c => c.classList.toggle("on", c === e.target)); drawJobs(); };
+$("#jobQ").oninput = drawJobs;
+drawJobs();
+
+// Locations & Links
+$("#locs").innerHTML = LOC.map(l => `<div class="card h"><span class="tag">${esc(l[2])}</span><h3 style="font-size:1.05rem">${esc(l[0])}</h3><p class="mute" style="font-size:.84rem">${esc(l[1])}</p><a class="lnk" href="https://www.google.com/maps/search/${encodeURIComponent(l[0] + " " + l[1])}" ${W}>Google Maps &#8599;</a></div>`).join("");
+$("#links").innerHTML = LINKS.map(l => `<li><a href="${l[1]}" ${W}>${esc(l[0])} &#8599;</a></li>`).join("");
+
+// Contact Form Validation & Submission
+$("#contactForm").onsubmit = e => {
+  e.preventDefault();
+  const nameEl = $("#cName"), emailEl = $("#cEmail"), orgEl = $("#cOrg"), topicEl = $("#cTopic"), msgEl = $("#cMsg");
+  const setErr = (wrapId, msg) => {
+    const w = $(wrapId);
+    w.classList.toggle("invalid", !!msg);
+    w.querySelector(".err-msg").textContent = msg;
+    return !msg;
+  };
+  const vName = setErr("#f-name", nameEl.value.trim().length < 2 ? "Please enter your full name (at least 2 characters)." : "");
+  const vEmail = setErr("#f-email", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim()) ? "" : "Please enter a valid work email address.");
+  const vMsg = setErr("#f-msg", msgEl.value.trim().length < 10 ? "Please include at least 10 characters about your project or inquiry." : "");
+  const status = $("#formStatus");
+  if (!vName || !vEmail || !vMsg) {
+    status.className = "form-status err";
+    status.textContent = "Please fix the highlighted fields above before submitting.";
+    return;
+  }
+  const subj = encodeURIComponent(`[YottaFlex.ai Inquiry] ${topicEl.value} — ${nameEl.value.trim()}`);
+  const body = encodeURIComponent(`Name: ${nameEl.value.trim()}\nEmail: ${emailEl.value.trim()}\nOrganization: ${orgEl.value.trim() || "N/A"}\nTopic: ${topicEl.value}\n\nMessage:\n${msgEl.value.trim()}`);
+  status.className = "form-status ok";
+  status.innerHTML = `<strong>Validation passed!</strong> Your inquiry for <strong>${esc(topicEl.value)}</strong> is ready. <a href="mailto:contactus@yottaflex.ai?subject=${subj}&body=${body}" style="text-decoration:underline;font-weight:700">Send via Email App (contactus@yottaflex.ai) &#8599;</a>`;
+};
+
+// Charts
+let chMain = null;
+const AC = [];
+let vw = "doughnut";
+function drawCharts(){
+  if (!window.Chart) return;
+  const ink = getComputedStyle(document.body).color;
+  const gridCol = document.documentElement.dataset.theme === "light" ? "rgba(15,23,42,.08)" : "rgba(255,255,255,.08)";
+  const cols = ["#02E0B8", "#2589FF", "#8B5CF6", "#00D9F5", "#F59E0B"];
+  if (chMain) chMain.destroy();
+  chMain = new Chart($("#chart"), {type: "bar", data: {labels: ["Industries", "Services", "Solutions", "Products", "Offices"], datasets: [{data: [11, 6, 5, 2, 4], backgroundColor: cols, borderRadius: 10}]}, options: {maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {x: {ticks: {color: ink}, grid: {display: false}}, y: {ticks: {color: ink, precision: 0}, grid: {color: gridCol}, beginAtZero: true}}}});
+  const sol = OFF.filter(o => o.cat === "Solutions").length, srv = OFF.filter(o => o.cat === "Services").length, prod = 2;
+  const eco = Object.entries(ECO).map(([k, v]) => [k, v.length]), tech = eco.reduce((a, b) => a + b[1], 0), nI = Object.keys(IND).length, all = srv + sol + prod;
+  $("#akpi").innerHTML = [[all, "Offerings Listed"], [nI, "Industries Listed"], [tech, "YottaBuilder Controls"], [BLOGS.length, "Published Articles"], [JOBS.filter(j => j.status === "Open").length, "Open Career Roles"], [LEAD.length, "Verified Leaders"]].map(k => `<div class="card kpi-card h"><b>${k[0]}</b><span>${esc(k[1])}</span></div>`).join("");
+  AC.forEach(x => x.destroy()); AC.length = 0;
+  const bar = vw === "bar";
+  AC.push(new Chart($("#c1"), {type: vw, data: {labels: ["Services", "Solutions", "Products"], datasets: [{data: [srv, sol, prod], backgroundColor: ["#2589FF", "#02E0B8", "#8B5CF6"], borderRadius: bar ? 10 : 0}]}, options: {maintainAspectRatio: false, plugins: {legend: {display: !bar, labels: {color: ink}}}, scales: bar ? {x: {ticks: {color: ink}, grid: {display: false}}, y: {ticks: {color: ink, precision: 0}, grid: {color: gridCol}, beginAtZero: true}} : {}}}));
+  AC.push(new Chart($("#c2"), {type: "bar", data: {labels: eco.map(e => e[0]), datasets: [{data: eco.map(e => e[1]), backgroundColor: cols, borderRadius: 10}]}, options: {indexAxis: "y", maintainAspectRatio: false, plugins: {legend: {display: false}}, scales: {x: {ticks: {color: ink, precision: 0}, grid: {color: gridCol}, beginAtZero: true}, y: {ticks: {color: ink}, grid: {display: false}}}}}));
+  const big = eco.slice().sort((a, b) => b[1] - a[1]), top = big.filter(e => e[1] === big[0][1]).map(e => e[0]).join(" & ");
+  $("#ins").innerHTML = [["Services Lead Portfolio", `${srv} services, ${sol} solutions, and ${prod} products total ${all} published offerings.`], ["Model & Cloud Agnostic", `YottaBuilder lists ${tech} tools & controls across ${eco.length} groups (${top} lead with ${big[0][1]} each).`], ["4-Region Global Delivery", "Offices across Glen Allen (VA), Toronto (ON), Hyderabad (India), and Medellín (Colombia)."]].map(i => `<div class="card h"><h3>${esc(i[0])}</h3><p class="mute">${esc(i[1])}</p></div>`).join("");
+}
+$$("[data-v]").forEach(b => b.onclick = () => { vw = b.dataset.v; $$("[data-v]").forEach(x => x.classList.toggle("on", x === b)); drawCharts(); });
+
+// Theme, Navigation & Scroll
+$("#theme").onclick = () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === "light" ? "dark" : "light"; drawCharts(); };
+$("#menuBtn").onclick = () => $("#navLinks").classList.toggle("open");
+$$("#navLinks a").forEach(a => a.onclick = () => $("#navLinks").classList.remove("open"));
+
+const secIds = ["top", "about", "leadership", "services", "projects", "insights", "contact"];
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) $$("#navLinks a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+  });
+}, {rootMargin: "-25% 0px -60% 0px"});
+secIds.forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("v")), {threshold: .08});
+$$(".rv").forEach(x => io.observe(x));
+addEventListener("scroll", () => { $("#topbar").classList.toggle("scrolled", scrollY > 18); $("#toTop").classList.toggle("show", scrollY > 420); });
+$("#toTop").onclick = () => scrollTo({top: 0, behavior: "smooth"});
+
+(function(){ const s = $("#splash"); if (!s) return; let done = 0; const hide = () => { if (done) return; done = 1; s.classList.add("off"); count(); setTimeout(() => s.remove(), 550); }; s.onclick = hide; setTimeout(hide, 2100); })();
+(function(){
+  const c = $("#fx"), x = c.getContext("2d"); let w, h, P = [];
+  const rs = () => { w = c.width = c.offsetWidth; h = c.height = c.offsetHeight; P = Array.from({length: Math.min(50, Math.floor(w / 24))}, () => ({x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .45, vy: (Math.random() - .5) * .45})); };
+  rs(); addEventListener("resize", rs);
+  (function tick(){
+    x.clearRect(0, 0, w, h);
+    P.forEach((p, i) => {
+      p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h;
+      x.fillStyle = "rgba(2,224,184,.78)"; x.beginPath(); x.arc(p.x, p.y, 1.8, 0, Math.PI * 2); x.fill();
+      for (let j = i + 1; j < P.length; j++) { const d = Math.hypot(p.x - P[j].x, p.y - P[j].y); if (d < 115) { x.strokeStyle = `rgba(139,92,246,${.32 * (1 - d / 115)})`; x.beginPath(); x.moveTo(p.x, p.y); x.lineTo(P[j].x, P[j].y); x.stroke(); } }
+    });
+    requestAnimationFrame(tick);
+  })();
+})();
+window.addEventListener("load", () => { drawCharts(); count(); });
+</script>
+</body>
+</html>
